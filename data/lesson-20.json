@@ -1,0 +1,624 @@
+{
+  "id": "lesson-20",
+  "num": 20,
+  "title": "Prepare for the AI-102 Exam",
+  "domain": "ops",
+  "examWeight": "Exam Prep",
+  "coreConcepts": [
+    "Practice scenario-based questions covering all 8 domains",
+    "Master exam question types: single-select, multi-select, drag-drop, case studies",
+    "Understand exam grading and time management",
+    "Review common pitfalls and exam strategy",
+    "Complete full-length practice test"
+  ],
+  "topics": [
+    {
+      "id": "20.1",
+      "title": "Exam Format & Strategy",
+      "level": "Intermediate",
+      "timeMins": 20,
+      "examWeight": "Exam Strategy"
+    },
+    {
+      "id": "20.2",
+      "title": "Plan & Architect Domain Practice (Lessons 1–3)",
+      "level": "Intermediate",
+      "timeMins": 45,
+      "examWeight": "25-30%"
+    },
+    {
+      "id": "20.3",
+      "title": "Vision & Moderation Practice (Lessons 4–8)",
+      "level": "Intermediate",
+      "timeMins": 40,
+      "examWeight": "25-30%"
+    },
+    {
+      "id": "20.4",
+      "title": "Language & Speech Practice (Lessons 9–13)",
+      "level": "Intermediate",
+      "timeMins": 40,
+      "examWeight": "20-30%"
+    },
+    {
+      "id": "20.5",
+      "title": "Knowledge Mining & Documents Practice (Lessons 14–15)",
+      "level": "Intermediate",
+      "timeMins": 35,
+      "examWeight": "20-25%"
+    },
+    {
+      "id": "20.6",
+      "title": "GenAI & Responsible AI Practice (Lessons 16–18)",
+      "level": "Intermediate",
+      "timeMins": 40,
+      "examWeight": "20-25%"
+    },
+    {
+      "id": "20.7",
+      "title": "Full Practice Test: Integrated Scenarios",
+      "level": "Advanced",
+      "timeMins": 120,
+      "examWeight": "Full Exam Simulation"
+    },
+    {
+      "id": "20.8",
+      "title": "Exam Day Tips & Common Mistakes",
+      "level": "Beginner",
+      "timeMins": 15,
+      "examWeight": "Exam Tactics"
+    }
+  ],
+  "topicContent": {
+    "20.1": {
+      "explain": {
+        "heading": "Exam Format Overview",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AI-102 is a 120-minute computer-based exam with approximately 40-60 questions. Question types include single-select, multi-select (select all that apply), drag-drop, case studies, and scenario-based questions."
+          },
+          {
+            "type": "list",
+            "title": "Question distribution by domain",
+            "items": [
+              "Plan & Architect (25-30%): Service selection, cost analysis, compliance, architecture design",
+              "Moderation & Vision (25-30%): Content filtering, image analysis, custom models, video indexing",
+              "Language & Speech (20-30%): Text processing, conversation, transcription, translation",
+              "Knowledge Mining (20-25%): Document extraction, semantic search, RAG patterns",
+              "GenAI & Responsible AI (20-25%): Prompt engineering, grounding, bias, explainability, ops"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Passing score",
+            "text": "700/1000 (approximately 70% correct). Most learners pass with 75-80% accuracy."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Exam strategy framework",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Time management (120 minutes ≈ 50-60 questions)",
+            "items": [
+              "Allocate ~90 seconds per single-select question",
+              "Allocate ~2-3 minutes per multi-select or case study",
+              "Flag difficult questions; come back if time permits",
+              "Reserve 10 minutes for final review"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Answering strategy",
+            "items": [
+              "Read the full question + ALL options before deciding",
+              "Look for red flags: 'always', 'never', 'only' (often wrong)",
+              "For multi-select: confirm EACH option independently",
+              "For scenarios: reread the constraint section carefully",
+              "Trust your training; don't overthink"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Common traps",
+            "text": "Picking 'Azure OpenAI' when a prebuilt service fits; forgetting security/compliance in architecture answers; misreading what the question asks (read twice)."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Mental decision tree (pseudocode)",
+        "snippets": {
+          "csharp": "// Question: What service for [INPUT]?\n// Step 1: Identify input type + required output\n// Step 2: Check for prebuilt service (is it deterministic?)\n// Step 3: If YES → use it; if NO → use GenAI\n// Step 4: Add security/identity/monitoring\n",
+          "python": "# Input type → Output type → Prebuilt exists?\n# YES → Use it (+ security/monitoring)\n# NO → Use Azure OpenAI (+ grounding/safety)\n",
+          "rest": "# For case studies: constraints >> service choice"
+        }
+      },
+      "realworld": {
+        "heading": "Real exam experience",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "What to expect",
+            "items": [
+              "Questions are scenario-heavy; each contains context, requirements, and constraints",
+              "Some questions are ambiguous by design; pick BEST answer, not perfect",
+              "Multi-select requires ALL correct for credit (no partial credit)",
+              "Drag-drop questions often test architecture sequencing or data flow"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Exam day checklist",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Before exam",
+            "items": [
+              "Sleep 8 hours; eat protein-rich breakfast",
+              "Arrive 15 minutes early",
+              "Review keyboard shortcuts + environment",
+              "Do a 5-minute mental breathing exercise"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "During exam",
+            "items": [
+              "Flag ambiguous questions; keep moving",
+              "For multi-select, use elimination: remove obvious wrong answers first",
+              "Read scenario constraints 2-3 times before choosing",
+              "Skip, answer, review pattern saves time"
+            ]
+          }
+        ]
+      }
+    },
+    "20.2": {
+      "explain": {
+        "heading": "Plan & Architect: Scenario Bank",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "These questions focus on identifying the right services, evaluating trade-offs, and designing secure, compliant, scalable solutions."
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Question type you'll see",
+            "text": "Scenario + 4-5 options. Constraints mention cost, PII, latency, compliance, or scale. Answer must address ALL constraints."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Practice scenarios (select best answer)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Q1: Service Selection** A financial services company needs to analyze customer emails for sentiment and redact PII before archival. Emails average 2000 characters. Volume: 50k emails/day. Latency: real-time not required. Cost sensitivity: high. Which service(s) should you recommend?\n\nA) Azure OpenAI for sentiment + PII\nB) Azure AI Language for PII + Custom Azure OpenAI prompt for sentiment\nC) Azure AI Language (includes both PII detection and sentiment analysis)\nD) Manually review with ML model\n\n**Answer: C** - Azure AI Language includes sentiment analysis AND PII detection out of the box. No custom development needed. Cost-effective for high volume. Batch processing possible for non-real-time use case."
+          },
+          {
+            "type": "p",
+            "text": "**Q2: Scalability & Cost** You're building an invoice processing pipeline for 1M invoices/month. Invoices are mixed PDF/image. Success rate must be >95%. Your team wants to use Azure OpenAI to extract details. Which architecture minimizes cost and maximizes accuracy?\n\nA) Real-time API → Azure OpenAI direct\nB) Storage → Queue → Workers → Document Intelligence (prebuilt) → Validation → Archive\nC) Azure OpenAI + few-shot prompting for all extraction\nD) Custom Computer Vision model trained on 5k samples\n\n**Answer: B** - Document Intelligence is designed for invoices (prebuilt = high accuracy + low cost). Queue pattern handles volume + enables retries. Batch processing overnight is cost-efficient. Validation adds guardrails."
+          },
+          {
+            "type": "p",
+            "text": "**Q3: Compliance & Security** A healthcare provider in EU wants to digitize patient intake forms using AI. Regulatory: GDPR + HIPAA. Data must stay in EU region. PII must be redacted before logging. Which design satisfies all constraints?\n\nA) Document Intelligence in East US + PII detection API\nB) Document Intelligence in EU region + Private Endpoints + Azure AI Language PII detection + Key Vault for secrets\nC) Outsource to vendor with encryption\nD) Manual processing (AI too risky for healthcare)\n\n**Answer: B** - EU region (data residency). Private Endpoints (network isolation). PII detection (GDPR requirement). Key Vault (credential security). Identity-first with Managed Identity for orchestration layer."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Decision checklist for Plan & Architect",
+        "snippets": {
+          "csharp": "// PLAN & ARCHITECT DECISION TREE\n// 1. Input type? → Determines primary service\n// 2. Prebuilt service available? → Prefer YES (cost + reliability)\n// 3. Cost constraints? → Batch + queue pattern if possible\n// 4. Compliance (GDPR/HIPAA)? → Region + PII redaction + Private Endpoints\n// 5. PII involved? → Always mention detection + redaction\n",
+          "python": "# Pattern: input → prebuilt → security → scale\n# Never answer with ONLY a service name\n# Always include: identity (Managed Identity or Key Vault)\n# Always include: monitoring (Application Insights)\n",
+          "rest": "# For Architect questions, mention:\n# 1. Primary service(s)\n# 2. Security (identity/network/compliance)\n# 3. Scale pattern (queue/batch/async)\n# 4. Cost controls (throttling/quotas/caching)"
+        }
+      },
+      "realworld": {
+        "heading": "Real exam Q examples from Plan & Architect",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Multi-Select: Which statements are TRUE about securing Azure AI services?** (Select 3)\n\nA) Managed Identity is preferred over storing API keys in config\nB) Key Vault should be used for all AI service credentials\nC) Private Endpoints prevent all public internet access\nD) RBAC roles (Reader/Contributor) control data access\nE) Cost alerts prevent unauthorized API calls\n\n**Correct: A, C, D** - (B is wrong: not all credentials need Key Vault if using Managed Identity; E is wrong: cost alerts notify, don't prevent)"
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Exam tips for this domain",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "What graders expect",
+            "items": [
+              "Service name + security + scale pattern",
+              "Mention identity (Managed Identity preferred)",
+              "Mention monitoring + cost controls if applicable",
+              "Address ALL constraints in scenario (cost, PII, latency, region)"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Golden answer format",
+            "text": "Use [Service A] for [Input/Output]. Secure with [Managed Identity + RBAC]. Monitor with [App Insights]. Handle scale via [Queue/Batch/Async]. Cost controlled by [Quotas/Throttling/Caching]."
+          }
+        ]
+      }
+    },
+    "20.3": {
+      "explain": {
+        "heading": "Vision & Moderation: Scenario Bank",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "These questions test image/video analysis, content safety, custom model training, and handling visual data at scale."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Practice scenarios",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Q4: Custom Vision** A retailer wants to detect defective products on assembly line. 100k images/day. Real-time required (latency <500ms). Current process: manual inspection. Which approach?\n\nA) Train Custom Vision model with 1000 labeled images\nB) Use Azure AI Vision prebuilt object detection\nC) Use Azure Video Indexer for frame-by-frame analysis\nD) Hire more quality inspectors\n\n**Answer: A** - Defects are domain-specific (not in prebuilt models). Custom Vision trains quickly (1000 samples sufficient for detection). Can be deployed as container (low-latency). Cost-effective at 100k/day volume with real-time requirement."
+          },
+          {
+            "type": "p",
+            "text": "**Q5: Content Moderation at Scale** A social media platform gets 10M posts/hour. Must filter hate speech + explicit content + self-harm references. What's the scalable design?\n\nA) Azure AI Content Safety API sync calls\nB) Queue → Batch → Content Safety API → Route to moderation queue\nC) Manually review all content (high cost)\nD) Partner with third-party moderation service\n\n**Answer: B** - Async/queue handles volume spikes. Batch reduces API calls. Content Safety is built for this. Human review queue for edge cases."
+          }
+        ]
+      },
+      "realworld": {
+        "heading": "Real exam patterns",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Multi-Select: When should you use Azure AI Vision OCR vs Document Intelligence?** (Select 2)\n\nA) Use Vision OCR for single images with text\nB) Use Document Intelligence for structured forms (invoices, receipts)\nC) Document Intelligence is cheaper than Vision\nD) Vision OCR works for handwriting; Document Intelligence doesn't\nE) Always prefer Document Intelligence (it's newer)\n\n**Correct: A, B** - (C false: pricing similar; D false: both handle handwriting; E false: use right tool for job)"
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Key points",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Vision & Moderation exam focus",
+            "items": [
+              "Know when to use prebuilt vs Custom Vision",
+              "Understand OCR (Vision) vs structured extraction (Document Intelligence)",
+              "Content Safety + queue pattern for high-volume moderation",
+              "Video Indexer for searchable video archives"
+            ]
+          }
+        ]
+      }
+    },
+    "20.4": {
+      "explain": {
+        "heading": "Language & Speech: Scenario Bank",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Focus on text processing, conversation, speech transcription, translation, and multilingual scenarios."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Practice scenarios",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Q6: Multilingual Support** Your company serves 15 countries. Customer support chatbot must understand requests in local language, route to agents, and provide responses in customer's language. Which approach?\n\nA) Build separate bots for each language\nB) Azure AI Language + Translation + Azure OpenAI (with language detection)\nC) Manual multilingual support team\nD) English-only support\n\n**Answer: B** - Language service detects input language. Translation converts to English for routing. OpenAI generates response. Translation converts back to customer language. Scales to any language."
+          },
+          {
+            "type": "p",
+            "text": "**Q7: Call Center Transcription & Analysis** A contact center has 50k calls/day. Need: transcripts, sentiment analysis, agent coaching insights, PII redaction. Which design?\n\nA) Record → Azure AI Speech STT → Azure AI Language (sentiment + PII)\nB) Real-time Whisper API for each call\nC) Manual transcription (too expensive for scale)\nD) Azure Video Indexer only\n\n**Answer: A** - Speech (STT) for transcription (handles async). Language service for sentiment + PII in one API. Batch processing for cost efficiency. No real-time requirement mentioned."
+          }
+        ]
+      },
+      "realworld": {
+        "heading": "Real exam patterns",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Drag-Drop Question: Order the steps for a multilingual chat pipeline:**\n\n1. User sends message in Spanish\n2. [?] Detect language\n3. [?] Convert to English\n4. [?] Process request (route/respond)\n5. [?] Convert response back to Spanish\n6. Return to user\n\n**Correct order:**\n2 = Azure AI Language (detect language)\n3 = Azure AI Translation (to English)\n4 = Routing logic + Azure OpenAI if generation needed\n5 = Azure AI Translation (back to source language)"
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Key takeaways",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Language & Speech exam focus",
+            "items": [
+              "Language service: sentiment, entities, PII, language detection, Q&A",
+              "Speech: STT/TTS, supports real-time + async",
+              "Translation: 100+ languages, deterministic (good for scaling)",
+              "Conversational: Bot Framework + Language Understanding + OpenAI for generation"
+            ]
+          }
+        ]
+      }
+    },
+    "20.5": {
+      "explain": {
+        "heading": "Knowledge Mining & Document Extraction",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Focus on building searchable knowledge bases, RAG patterns, semantic search, and document intelligence."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Practice scenarios",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Q8: Enterprise Knowledge Search** Your company has 50k internal docs (policies, procedures, FAQs). Employees need to search with natural language and get answers with source citations. Which design?\n\nA) Full-text search index\nB) Azure AI Search + embeddings + Azure OpenAI (RAG pattern)\nC) Manual FAQ database\nD) Train custom search model\n\n**Answer: B** - Azure AI Search indexes all docs + creates embeddings. User query → embed → semantic search → retrieve top docs → Azure OpenAI generates answer with citations. RAG pattern = grounded, accurate answers."
+          },
+          {
+            "type": "p",
+            "text": "**Q9: Document Extraction Pipeline** Legal dept needs to extract contract terms (parties, dates, amounts, obligations) from 500 new contracts/month. Current: manual review (2 hours per contract). Which solution?\n\nA) Azure AI Document Intelligence (prebuilt) → manual validation\nB) Azure OpenAI + few-shot examples\nC) Custom Document Intelligence model (if prebuilt insufficient)\nD) Hire more paralegals\n\n**Answer: A or C depending on accuracy** - Prebuilt Document Intelligence handles standard fields. If accuracy <90%, train custom model on 100-200 labeled examples. Either case: much faster than manual."
+          }
+        ]
+      },
+      "realworld": {
+        "heading": "Real exam patterns",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Multi-Select: Which components are needed for a RAG chatbot?** (Select 3)\n\nA) Document indexing system (Azure AI Search)\nB) Embedding model (vector representations)\nC) Generative model (Azure OpenAI)\nD) Azure Video Indexer\nE) Content Safety API\nF) Retrieval step (find relevant docs)\n\n**Correct: A, B, C** (and implicitly F: retrieval is done by A+B) - D not needed unless videos; E optional but good practice for safety."
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Key takeaways",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Knowledge Mining exam focus",
+            "items": [
+              "Azure AI Search: indexing + semantic + vector + hybrid search",
+              "RAG pattern: retrieve relevant docs → generate grounded answer",
+              "Document Intelligence: prebuilt for common forms, custom for specialized",
+              "Embeddings: convert text/images to vectors for similarity"
+            ]
+          }
+        ]
+      }
+    },
+    "20.6": {
+      "explain": {
+        "heading": "GenAI & Responsible AI Practice",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Focus on Azure OpenAI usage, prompt engineering, grounding, bias mitigation, explainability, and safe deployment."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Practice scenarios",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Q10: Hallucination Mitigation** Your chatbot uses Azure OpenAI to answer customer questions about products. Issue: sometimes it invents features that don't exist. How to fix?\n\nA) Use higher temperature\nB) Implement RAG: retrieve product docs → ground response in retrieved content\nC) Fine-tune the model\nD) Use smaller model\n\n**Answer: B** - RAG grounds responses in real product data. Temperature doesn't help (higher = more random). Fine-tuning is overkill. Smaller model = less capable. RAG = best practice for factual requirements."
+          },
+          {
+            "type": "p",
+            "text": "**Q11: Responsible AI** Your hiring chatbot using Azure OpenAI shows bias: rejects more female candidates. How to audit & fix?\n\nA) Ignore (AI is neutral)\nB) Audit model outputs by demographic; check training data for skew; retrain with balanced data; monitor fairness metrics\nC) Use only male interviewers\nD) Remove demographic identifiers (hiding the problem doesn't fix it)\n\n**Answer: B** - Audit outputs → identify bias → balanced training → monitor. This is Responsible AI framework."
+          }
+        ]
+      },
+      "realworld": {
+        "heading": "Real exam patterns",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**Multi-Select: Which are valid prompt engineering techniques?** (Select 3)\n\nA) Use clear, specific instructions instead of vague requests\nB) Provide examples (few-shot learning)\nC) Use very high temperature for all tasks\nD) Set max tokens to control output length\nE) Always use the largest model available\nF) Chain prompts: break complex task into steps\n\n**Correct: A, B, D, F** - (C wrong: high temp = random, bad for factual; E wrong: right-size the model)"
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Key takeaways",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "GenAI & Responsible AI exam focus",
+            "items": [
+              "Prompt engineering: clear, specific, examples, step-by-step",
+              "Grounding: use RAG or retrieval to avoid hallucination",
+              "Temperature: 0.2 for factual, 1.5+ for creative",
+              "Tokens: monitor costs, set limits on completions",
+              "Responsible AI: audit for bias, ensure explainability, test fairness"
+            ]
+          }
+        ]
+      }
+    },
+    "20.7": {
+      "explain": {
+        "heading": "Full Practice Test: Integrated Scenarios",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This simulates the real exam: 45-50 questions across all domains, 120 minutes. Mix of single-select, multi-select, drag-drop, and case studies. After completing, review explanations carefully."
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Instructions",
+            "text": "Work through these 10 representative questions as if it's exam day. Time yourself: ~90-120 seconds per question. Flag ambiguous ones; come back if time allows."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Full Practice Test (40-minute version)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "**SCENARIO 1: E-Commerce Platform (Plan & Architect Domain)**\n\nYour e-commerce platform processes 100k product images/day uploaded by vendors. Goals:\n1. Auto-tag images with categories (shirt, shoes, etc.)\n2. Detect offensive/explicit content\n3. Extract product info from image (brand, size labels)\n4. Search products by visual similarity\n5. Cost sensitive: minimize API calls\n\n**Q1: Which service(s) satisfy requirement #1 (auto-tagging)?**\nA) Azure AI Vision image tagging API\nB) Custom Vision trained model\nC) Azure OpenAI with image prompt\nD) Manual tagging\n\n**ANSWER: A** - Vision tagging is prebuilt, fast, cost-effective for general categories. Custom Vision if categories are proprietary.\n\n**Q2 (Multi-select): Which services are needed for complete solution?** (Select all that apply)\nA) Azure AI Vision (tagging + moderation + OCR)\nB) Azure AI Search (visual similarity via embeddings)\nC) Content Safety (detect explicit content)\nD) Azure OpenAI (required for all image tasks)\nE) Application Insights (monitoring)\nF) Azure Storage (persist images)\n\n**ANSWER: A, B, C, E, F** - (D wrong: OpenAI not needed for deterministic vision tasks)\n\n**Q3 (Scenario): You pilot with 1M test images. Processing cost: $2k/month. Vendor feedback: 5% of tags inaccurate for specialized items (rare shoes, collectibles). Next step?**\nA) Increase API quota\nB) Train Custom Vision model on 500-1000 labeled rare-item images; combine with Vision tagging\nC) Switch to manual tagging\nD) Use Azure OpenAI instead of Vision API\n\n**ANSWER: B** - Hybrid: Vision for general categories + Custom Vision for specialized. Improves accuracy, still cost-effective.\n\n---\n\n**SCENARIO 2: Healthcare Knowledge Base (Knowledge Mining Domain)**\n\nA health system wants to build internal knowledge portal: 10k medical policies, clinical guidelines, patient education docs. Doctors use natural language to search (e.g., \"treatment for diabetes in pregnancy\"). Must show source docs with page numbers.\n\n**Q4: Recommend architecture**\nA) Traditional keyword search\nB) Azure AI Search (indexing) + Embeddings (semantic search) + Azure OpenAI (answer generation with citations)\nC) Fine-tune Azure OpenAI on all docs\nD) Manual FAQ database\n\n**ANSWER: B** - This is RAG. Search indexes all docs. Embeddings enable semantic search (find docs about pregnancy + diabetes even if keywords don't match). OpenAI generates doctor-friendly answer with doc citations.\n\n**Q5 (Multi-select): What must be done to ensure compliance in this healthcare RAG system?** (Select 3)\nA) Encrypt data at rest + in transit\nB) Audit logs of who searched for what\nC) PII redaction in outputs (no patient names leaked)\nD) Use Azure OpenAI (Microsoft secures it)\nE) Region selection (if HIPAA required, stay in US)\nF) Private Endpoints (prevent internet access to indices)\n\n**ANSWER: A, B, C, E, F** - (D wrong: you also need encryption + audit + PII controls; selecting only OpenAI is insufficient)\n\n---\n\n**SCENARIO 3: Call Center AI (Language & Speech Domain)**\n\nA call center processes 100k calls/month in 3 languages (English, Spanish, Mandarin). Goals:\n1. Real-time transcription\n2. Sentiment analysis to route escalations\n3. Multilingual agent coaching (extract key phrases)\n4. Redact PII before storage\n\n**Q6: Which service for real-time speech transcription?**\nA) Azure AI Speech (STT API)\nB) Azure Video Indexer\nC) Azure OpenAI Whisper\nD) Custom speech model\n\n**ANSWER: A** - Speech STT handles real-time. Whisper is asynchronous (slower). Video Indexer is for video, not calls.\n\n**Q7 (Drag-drop): Order the processing pipeline**\n\n1. [?] Incoming call\n2. [?] PII detection & redaction\n3. [?] Real-time transcription\n4. [?] Sentiment analysis\n5. [?] Route to agent + display sentiment to supervisors\n6. [?] Store in secure archive\n\n**ANSWER ORDER:**\n1. Incoming call (start)\n3. Azure AI Speech (STT in parallel with call)\n2. Azure AI Language (PII detection on transcript)\n4. Azure AI Language (sentiment analysis)\n5. Routing logic + visualization\n6. Encrypted storage\n\n---\n\n**SCENARIO 4: Content Moderation at Scale (Moderation Domain)**\n\nA social platform has 5M posts/hour. Must filter hate speech, explicit content, self-harm. Current: 50% manual review (expensive). Goal: 90% automated filtering.\n\n**Q8: Architecture for scaling content safety?**\nA) Azure AI Content Safety API sync calls for each post\nB) Queue (posts) → Batch (1000 items) → Content Safety → Route flagged items to human review\nC) Hire 100 more moderators\nD) Accept that 10% of harmful content slips through\n\n**ANSWER: B** - Queue absorbs spikes. Batch reduces API calls (5M posts = 5k batches/hour vs 5M API calls). Content Safety handles detection. Human queue for edge cases.\n\n**Q9 (Multi-select): True statements about this moderation system?** (Select 3)\nA) Batch processing reduces API cost vs sync\nB) Queue pattern enables retry logic\nC) False positives (good content marked bad) need human review\nD) Content Safety is 100% accurate (no false positives)\nE) Human moderators can be eliminated entirely\nF) Monitoring flagged rates helps detect emerging harmful trends\n\n**ANSWER: A, B, C, F** - (D wrong: no AI is 100% accurate; E wrong: humans needed for edge cases)\n\n---\n\n**SCENARIO 5: GenAI Assistant with Safety (GenAI & Responsible AI)**\n\nA company builds customer support assistant using Azure OpenAI. Early users report:\n1. Sometimes gives wrong product info\n2. Sometimes offensive (bias detected)\n3. API costs spiraling\n\n**Q10: Fix all 3 issues**\nA) Use larger model + higher temperature + store no logs (privacy)\nB) RAG (ground in product docs) + audit for bias + set token limits\nC) Switch to competitor's API\nD) Disable the assistant\n\n**ANSWER: B** - RAG fixes hallucination. Auditing + rebalancing training data fixes bias. Token limits + caching controls cost."
+          }
+        ]
+      },
+      "realworld": {
+        "heading": "Scoring & next steps",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Self-grade this practice test",
+            "items": [
+              "9-10 correct (90%+): Ready to schedule exam; review explanations for the 1 you missed",
+              "7-8 correct (70-80%): Solid foundation; review weak domains; take another practice test",
+              "6 correct (60%): Study Lesson 1-3 (Plan) and Lesson 16-18 (GenAI); redo this test",
+              "<6 correct (60%): Pace slower through lessons; focus on exam question types (read all options, think constraints)"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Exam simulation tips",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "How to use this practice test effectively",
+            "items": [
+              "Time yourself: 120 minutes for 50 questions",
+              "No cheating (no lookups during test)",
+              "Flag 3-4 hardest questions; return with fresh eyes",
+              "Review wrong answers: understand WHY, not just the answer",
+              "Take this test again in 1 week (different mindset = catches weak spots)"
+            ]
+          }
+        ]
+      }
+    },
+    "20.8": {
+      "explain": {
+        "heading": "Exam Day Tips & Common Mistakes",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A last checklist of do's and don'ts to maximize your exam score."
+          },
+          {
+            "type": "list",
+            "title": "Top 10 exam mistakes (avoid these)",
+            "items": [
+              "1. Picking Azure OpenAI for deterministic tasks (use prebuilt services first)",
+              "2. Forgetting identity/security in architecture answers",
+              "3. Misreading 'select all that apply' (think each option independently)",
+              "4. Overthinking: first instinct often correct (trust your training)",
+              "5. Not reading constraint section (cost, PII, compliance, latency)",
+              "6. Answering too fast; submitting before reviewing all options",
+              "7. Memorizing instead of understanding (exam tests application, not recall)",
+              "8. Ignoring 'always', 'never', 'only' (red flags for wrong answers)",
+              "9. Not budgeting time (spend 2-3 min on hard questions, flag and move on)",
+              "10. Panicking mid-exam (deep breathing; remember you studied this)"
+            ]
+          }
+        ]
+      },
+      "build": {
+        "heading": "Pre-exam preparation checklist",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "1 week before exam",
+            "items": [
+              "Complete 1 full practice test (120 minutes, uninterrupted)",
+              "Review all weak domain lessons (revisit conceptual explanations + code snippets)",
+              "Memorize service matrix: input type → service (Vision/Language/Speech/Search/OpenAI/etc)",
+              "Practice explaining answers aloud (forces deeper understanding)"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Day before exam",
+            "items": [
+              "Light review of key glossary terms (30 minutes, not heavy study)",
+              "Sleep 8+ hours (critical for cognition)",
+              "Check exam location/time/requirements (testing center rules, ID, etc)",
+              "No late-night cramming (diminishing returns)"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "Exam day morning",
+            "items": [
+              "Eat protein-rich breakfast (stabilizes blood sugar)",
+              "Arrive 15 minutes early",
+              "Do 5-minute breathing exercise (calm nervous system)",
+              "Review exam rules + environment (keyboard, mouse, proctor instructions)"
+            ]
+          }
+        ]
+      },
+      "code": {
+        "heading": "Mental model for every question",
+        "snippets": {
+          "csharp": "// 4-STEP MENTAL PROCESS (use for every question)\n// Step 1: Read full question + all options (2x if confused)\n// Step 2: Identify constraints (cost, PII, latency, compliance, region)\n// Step 3: Map input → output → service(s)\n// Step 4: Check answer addresses ALL constraints\n\n// Red flags = re-read:\n// - 'always', 'never', 'only' (often wrong)\n// - 'best', 'most' (comparative; think trade-offs)\n// - Multi-select: verify each option independently\n",
+          "python": "# For multi-select: elimination strategy\n# 1. Mark obviously wrong answers\n# 2. Reason through remaining options\n# 3. Confirm EACH selected answer independently\n# (All must be true; partial credit = 0)\n",
+          "rest": "# For case studies: re-read constraints section 2-3 times\n# Constraints = the KEY to the answer\n# Service alone without addressing constraints = wrong"
+        }
+      },
+      "realworld": {
+        "heading": "Post-exam next steps",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "If you pass (700+)",
+            "items": [
+              "Congratulations! Share your study method with colleagues",
+              "Consider advanced certifications (Azure Solutions Architect, etc)",
+              "Apply knowledge: build a real AI project using what you learned"
+            ]
+          },
+          {
+            "type": "list",
+            "title": "If you don't pass (<700)",
+            "items": [
+              "Don't get discouraged; 60% of test-takers pass on first try",
+              "Identify weak domains (exam report shows topic breakdown)",
+              "Spend 1-2 weeks reviewing those specific lessons",
+              "Take another practice test focused on weak areas",
+              "Retake (you can schedule immediately after getting results)"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Final golden rules",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Remember these during the exam",
+            "items": [
+              "Prebuilt services first; GenAI only when necessary",
+              "Security is never optional (Managed Identity + monitoring always mentioned)",
+              "Read all options before deciding",
+              "Constraints = answer key (cost, PII, compliance, latency)",
+              "Multi-select: think independently for each option",
+              "Flag hard questions; keep moving (time is limited)",
+              "Trust your training; don't second-guess correct answers",
+              "70% is passing; 75-80% is typical for well-prepared candidates"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "You've got this",
+            "text": "You've studied 20 lessons, completed practice questions, and built mental models. The exam is testing what you know. Show up confident, read carefully, think constraints, and trust your training. Good luck! 🚀"
+          }
+        ]
+      }
+    }
+  }
+}

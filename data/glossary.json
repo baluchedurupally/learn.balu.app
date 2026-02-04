@@ -1,0 +1,436 @@
+﻿{
+  "Azure AI Document Intelligence": {
+    "topicName": "Azure AI Document Intelligence",
+    "definition": "An Azure AI service that uses machine learning to identify and extract key-value pairs, text, and tables from documents (forms, receipts, invoices, IDs, and custom documents).",
+    "usage": "Programmatically extract structured data from unstructured or semi-structured documents to automate data entry and downstream workflows.",
+    "useCase": "Automating invoice processing, digitizing healthcare records, extracting data from legal contracts, processing tax forms.",
+    "example": "A company extracts vendor, totals, and line items from purchase orders and invoices to speed up approvals and reduce manual entry."
+  },
+  "Azure AI Vision": {
+    "topicName": "Azure AI Vision",
+    "definition": "A set of APIs for analyzing images and video: object detection, image tagging, OCR, and spatial analysis.",
+    "usage": "Use to extract text from images, detect objects, identify faces or landmarks, and add visual understanding to applications.",
+    "useCase": "Auto-tagging product photos, scanning IDs, analyzing images for quality control, extracting text with OCR.",
+    "example": "An e-commerce site tags uploaded product photos with descriptive labels and extracts text from product labels for search indexing."
+  },
+  "Azure AI Language": {
+    "topicName": "Azure AI Language",
+    "definition": "A collection of natural language processing capabilities: sentiment analysis, entity recognition, key phrase extraction, PII detection, and conversational understanding.",
+    "usage": "Analyze and process text at scale to detect sentiment, extract structured information, detect sensitive data, and enable conversational features.",
+    "useCase": "Analyzing customer feedback for sentiment, redacting PII before storage, extracting entities for routing/support automation.",
+    "example": "A support pipeline detects negative sentiment in incoming tickets, flags them for priority handling, and redacts PII before persisting."
+  },
+  "Azure AI Speech": {
+    "topicName": "Azure AI Speech",
+    "definition": "Speech-to-text and text-to-speech services for converting audio to text and generating human-like speech.",
+    "usage": "Transcribe calls, enable voice commands, or synthesize speech for assistants and accessibility features.",
+    "useCase": "Call transcription for quality analysis, voice-enabled assistants, accessibility narration for apps.",
+    "example": "A contact center transcribes customer calls in real time to provide agent assistance and automated summaries."
+  },
+  "Azure AI Search": {
+    "topicName": "Azure AI Search",
+    "definition": "A search-as-a-service offering that supports indexing, semantic search, vector search (embeddings), and hybrid retrieval.",
+    "usage": "Index documents and provide fast, relevance-ranked search and retrieval for apps, optionally combining vector embeddings for semantic results.",
+    "useCase": "Enterprise knowledge search over manuals and policies, building RAG (retrieval-augmented generation) systems for chatbots.",
+    "example": "A knowledge base indexes PDFs and provides semantic search answers with citations to the source documents."
+  },
+  "Azure AI Content Safety": {
+    "topicName": "Azure AI Content Safety",
+    "definition": "APIs to detect and moderate harmful, unsafe, or policy-violating content in text and images.",
+    "usage": "Pre-screen user-generated content or model outputs to block or flag abusive, sexual, violent, or otherwise disallowed material.",
+    "useCase": "Moderating comments, images, and model-generated content; routing flagged items to a human review queue.",
+    "example": "An online forum automatically flags posts with hate speech or self-harm content for moderator review."
+  },
+  "Azure OpenAI": {
+    "topicName": "Azure OpenAI",
+    "definition": "Managed access to advanced generative models for text and embeddings, provided as a cloud service with enterprise controls.",
+    "usage": "Use for generation, summarization, conversation, and embedding creation (for semantic search/RAG). Apply safety and grounding techniques for production use.",
+    "useCase": "Drafting replies, summarizing long documents, generating assistant responses, and creating embeddings for semantic retrieval.",
+    "example": "A helpdesk assistant uses embeddings + Azure OpenAI chat to answer user questions with citations from product docs."
+  },
+  "Azure Video Indexer": {
+    "topicName": "Azure Video Indexer",
+    "definition": "A service for extracting insights from videos: speech transcripts, face and object detection, scene segmentation, and OCR within video frames.",
+    "usage": "Analyze video content to extract searchable transcripts, detect speakers/objects, and surface key moments.",
+    "useCase": "Creating searchable archives of recorded webinars, extracting highlights from training videos.",
+    "example": "An organization indexes recorded training sessions and allows employees to search spoken content and jump to relevant timestamps."
+  },
+  "RAG": {
+    "topicName": "Retrieval-Augmented Generation (RAG)",
+    "definition": "A pattern that combines a retrieval system (search/index) with a generative model: retrieve relevant documents, then generate answers grounded in those documents.",
+    "usage": "Use when you need accurate, source-backed answers from large corpora instead of hallucinated responses from a generative model alone.",
+    "useCase": "Building enterprise chat assistants that answer from internal documentation with citations.",
+    "example": "A chatbot retrieves relevant policy paragraphs and uses a generative model to produce a concise answer with source links."
+  },
+  "Key Vault": {
+    "topicName": "Azure Key Vault",
+    "definition": "A managed service for storing and accessing secrets, keys, and certificates securely.",
+    "usage": "Store API keys, connection strings, and certificates; control access via RBAC and Managed Identity.",
+    "useCase": "Keep service credentials out of code and client apps; rotate secrets and audit access.",
+    "example": "An API backend retrieves an OpenAI API key from Key Vault at runtime using a Managed Identity."
+  },
+  "Managed Identity": {
+    "topicName": "Managed Identity",
+    "definition": "An Azure feature that provides an automatically managed identity in Azure AD for resources to authenticate to cloud services without storing credentials.",
+    "usage": "Enable services (Functions, App Service, VMs) to access Azure resources (Key Vault, AI services) securely using role-based access.",
+    "useCase": "Allow an app to call Azure AI services or Key Vault without embedding secrets in configuration.",
+    "example": "A Function app uses its Managed Identity to fetch a secret from Key Vault and call Azure AI Language."
+  },
+  "Application Insights": {
+    "topicName": "Application Insights",
+    "definition": "An application performance monitoring service that collects telemetry about application requests, dependencies, exceptions, and custom events.",
+    "usage": "Monitor latency, error rates, and usage patterns for AI pipelines and backend services; set alerts on anomalies.",
+    "useCase": "Detect production regressions after a model update, track request volumes and latencies for billing/scale decisions.",
+    "example": "An AI API tracks average latency and error trends in Application Insights and triggers alerts when thresholds are crossed."
+  },
+  "PII": {
+    "topicName": "Personally Identifiable Information (PII)",
+    "definition": "Any data that can be used to identify an individual, such as name, email, phone, SSN, or other identifiers.",
+    "usage": "Detect and protect PII in inputs/outputs; redact or minimize storage; apply compliance controls.",
+    "useCase": "Redacting PII before storing transcripts or logs; using PII detection to avoid leaking sensitive data to models.",
+    "example": "A pipeline detects and redacts SSNs and email addresses from customer-submitted text before saving or sending to downstream services."
+  },
+  "OCR": {
+    "topicName": "Optical Character Recognition (OCR)",
+    "definition": "Technology that recognizes and extracts text from images, scanned documents, or video frames.",
+    "usage": "Extract printed or handwritten text from images for indexing, digitization, or further processing.",
+    "useCase": "Scanning receipts, invoices, ID cards, historical documents, or license plates for automated data entry.",
+    "example": "A bank extracts account numbers and amounts from check images using OCR to automate deposit processing."
+  },
+  "Entity Recognition": {
+    "topicName": "Entity Recognition (Named Entity Recognition / NER)",
+    "definition": "NLP technique to identify and classify named entities (persons, locations, organizations, dates, amounts) in text.",
+    "usage": "Extract structured information from unstructured text for automation, routing, or knowledge graphs.",
+    "useCase": "Extracting customer names and order dates from email; identifying company mentions in news articles.",
+    "example": "A contract review system extracts party names, dates, and amounts to populate a database for legal analysis."
+  },
+  "Sentiment Analysis": {
+    "topicName": "Sentiment Analysis",
+    "definition": "NLP technique to determine the emotional tone (positive, negative, neutral) of text.",
+    "usage": "Classify customer feedback, social media posts, or reviews to route to appropriate teams or prioritize responses.",
+    "useCase": "Monitoring brand reputation, prioritizing support tickets, analyzing customer satisfaction trends.",
+    "example": "A support system flags tickets with negative sentiment for immediate escalation to senior support staff."
+  },
+  "Custom Vision": {
+    "topicName": "Custom Vision",
+    "definition": "A service to train custom image classification and object detection models without deep ML expertise using labeled images.",
+    "usage": "Build models for industry-specific or proprietary image types (defects, products, scenes) by uploading labeled training images.",
+    "useCase": "Quality control (detecting defects in manufacturing), specialized object detection (plant species, vehicle types).",
+    "example": "A manufacturing company trains a Custom Vision model to detect surface defects on products using 500 labeled photos."
+  },
+  "Embeddings": {
+    "topicName": "Embeddings",
+    "definition": "Dense vector representations of text or images that capture semantic meaning, enabling similarity comparisons and retrieval.",
+    "usage": "Convert text or images to embeddings for semantic search, clustering, or to feed into machine learning models.",
+    "useCase": "Building RAG systems, semantic similarity search, recommendation engines, clustering similar documents.",
+    "example": "A knowledge base converts all PDF documents to embeddings, then retrieves the most relevant chunks based on user queries."
+  },
+  "Semantic Search": {
+    "topicName": "Semantic Search",
+    "definition": "Search that understands meaning rather than just keywords, using embeddings to find conceptually similar documents.",
+    "usage": "Find documents with similar meaning even if they don't share exact keywords.",
+    "useCase": "Enterprise knowledge retrieval, customer support automation, research paper discovery.",
+    "example": "Searching for 'invoice automation' returns documents about 'automating receipt processing' and 'digitizing bills'."
+  },
+  "Vector Search": {
+    "topicName": "Vector Search",
+    "definition": "Search technique using vector embeddings to find items most similar in semantic space.",
+    "usage": "Combine with traditional keyword search (hybrid search) for faster, more accurate retrieval.",
+    "useCase": "Powering RAG systems, recommendation engines, and semantic similarity queries.",
+    "example": "A chatbot uses vector search on embeddings to find the top-3 most relevant knowledge articles for each user question."
+  },
+  "Speech-to-Text (STT)": {
+    "topicName": "Speech-to-Text (STT)",
+    "definition": "Service that converts spoken audio into written text transcripts.",
+    "usage": "Transcribe calls, meetings, voicemail, or voice commands for further processing or logging.",
+    "useCase": "Call center quality assurance, meeting transcription, voice-activated features, accessibility.",
+    "example": "A helpdesk records customer calls and transcribes them for agent training and quality monitoring."
+  },
+  "Text-to-Speech (TTS)": {
+    "topicName": "Text-to-Speech (TTS)",
+    "definition": "Service that synthesizes natural-sounding speech audio from written text.",
+    "usage": "Create voice output for assistants, accessibility features, or multimodal experiences.",
+    "useCase": "Screen reader integration, voice-enabled customer support, interactive voice response (IVR) systems.",
+    "example": "An accessibility app reads product descriptions aloud for visually impaired users."
+  },
+  "Translation": {
+    "topicName": "Azure AI Translation",
+    "definition": "Service for translating text and speech between 100+ languages with contextual accuracy.",
+    "usage": "Translate user-generated content, documents, or conversations in real time for multilingual applications.",
+    "useCase": "Global customer support, multilingual content platforms, international business documents.",
+    "example": "A customer support chatbot automatically translates customer questions and AI responses to match the customer's language."
+  },
+  "Form Recognizer": {
+    "topicName": "Form Recognizer (Document Intelligence)",
+    "definition": "Specialized service to extract structured data from forms, receipts, invoices, and licenses using prebuilt and custom models.",
+    "usage": "Extract invoice totals, line items, receipt amounts, or custom form fields with high accuracy.",
+    "useCase": "Automating invoice processing, digitizing paper forms, extracting ID card information.",
+    "example": "An expense management system automatically extracts receipt amounts and merchant names for employee reimbursement."
+  },
+  "Face Recognition": {
+    "topicName": "Face Recognition",
+    "definition": "Computer vision capability to detect, identify, and verify faces in images and videos.",
+    "usage": "Verify identity, detect faces in crowds, or monitor for specific individuals in video streams.",
+    "useCase": "Access control, fraud prevention, workplace attendance tracking, suspect identification.",
+    "example": "A secure facility uses face recognition to automatically log employee arrival and departure times."
+  },
+  "Object Detection": {
+    "topicName": "Object Detection",
+    "definition": "Computer vision technique to identify and locate objects within images with bounding boxes and confidence scores.",
+    "usage": "Detect items, defects, or specific object types in images for automation or analysis.",
+    "useCase": "Quality control (detecting defects), inventory management, autonomous vehicle perception, wildlife monitoring.",
+    "example": "A warehouse uses object detection to count and verify inventory boxes as they move on conveyor belts."
+  },
+  "Image Tagging": {
+    "topicName": "Image Tagging",
+    "definition": "Automatic categorization of images with descriptive labels (tags) based on visual content.",
+    "usage": "Organize and search images by automatically applied tags instead of manual labeling.",
+    "useCase": "Photo library organization, e-commerce product tagging, content moderation.",
+    "example": "A photo sharing site auto-tags photos with 'beach', 'sunset', 'people' to enable category-based search."
+  },
+  "Content Moderation": {
+    "topicName": "Content Moderation",
+    "definition": "Process of reviewing and filtering user-generated or AI-generated content to enforce community guidelines.",
+    "usage": "Automatically flag or block harmful content (hate speech, violence, adult content) for human review or removal.",
+    "useCase": "Social media platforms, online forums, comment sections, AI-generated outputs.",
+    "example": "A forum uses Azure AI Content Safety to flag posts containing hate speech for moderator review."
+  },
+  "Hate Speech Detection": {
+    "topicName": "Hate Speech Detection",
+    "definition": "NLP capability to identify text containing derogatory language targeting protected groups.",
+    "usage": "Detect and report hateful comments before they're published or cause harm.",
+    "useCase": "Social media moderation, comment filtering, community safety monitoring.",
+    "example": "A community platform automatically filters and quarantines posts with hate speech for moderator review."
+  },
+  "Self-Harm Detection": {
+    "topicName": "Self-Harm Detection",
+    "definition": "AI capability to identify text indicating thoughts or plans of self-harm or suicide.",
+    "usage": "Route concerning messages to mental health professionals or crisis hotlines.",
+    "useCase": "Social media safety, mental health monitoring, emergency response systems.",
+    "example": "A social platform detects a distressed user and surfaces crisis resources and hotline numbers."
+  },
+  "RBAC": {
+    "topicName": "Role-Based Access Control (RBAC)",
+    "definition": "Azure security model assigning permissions based on user roles (Reader, Contributor, Owner) rather than individual users.",
+    "usage": "Grant minimal necessary permissions to apps, services, and team members; audit access.",
+    "useCase": "Controlling who can read/modify AI services, securing data access, compliance audits.",
+    "example": "A Data Scientist has 'Reader' role for Key Vault but only the API app has 'Contributor' to call Azure OpenAI."
+  },
+  "Private Endpoints": {
+    "topicName": "Private Endpoints",
+    "definition": "Network interface that connects privately to Azure services without exposing them to the public internet.",
+    "usage": "Restrict AI service access to internal networks only for compliance and security.",
+    "useCase": "Regulated industries (healthcare, finance), preventing data exfiltration, meeting data residency rules.",
+    "example": "A hospital configures a Private Endpoint so their AI Language service is only accessible from within the hospital's VNet."
+  },
+  "VNet Integration": {
+    "topicName": "Virtual Network (VNet) Integration",
+    "definition": "Connecting Azure resources to a virtual network to isolate and control network traffic.",
+    "usage": "Route AI service calls through a private network instead of the public internet.",
+    "useCase": "Meeting compliance requirements, preventing unauthorized access, enforcing network policies.",
+    "example": "An App Service is placed in a VNet subnet and accesses AI services via Private Endpoints, never touching public internet."
+  },
+  "Cost Alert": {
+    "topicName": "Cost Alert",
+    "definition": "Automation that notifies you when cloud spending exceeds a threshold.",
+    "usage": "Set budgets and alerts to prevent runaway cloud costs.",
+    "useCase": "Monitoring OpenAI token usage, preventing bill shock from unexpected API spikes.",
+    "example": "A project sets a $5k/month cost alert; when reached, it blocks further Azure OpenAI calls until approved."
+  },
+  "Batch Processing": {
+    "topicName": "Batch Processing",
+    "definition": "Collecting multiple requests and processing them together instead of individually, often asynchronously.",
+    "usage": "Reduce costs and latency for non-real-time workloads by processing in bulk.",
+    "useCase": "Overnight document processing, bulk email sentiment analysis, scheduled data extraction.",
+    "example": "Instead of processing each invoice immediately, a system collects 1000 invoices and processes them in batch at night."
+  },
+  "Queue-based Architecture": {
+    "topicName": "Queue-based Architecture",
+    "definition": "Design pattern where requests are placed in a queue, and workers process them asynchronously.",
+    "usage": "Decouple components, handle traffic spikes, and enable retry logic.",
+    "useCase": "Processing high-volume image uploads, handling bursty API requests.",
+    "example": "Images are uploaded to a queue; worker VMs process images from the queue and call Vision API."
+  },
+  "Autoscaling": {
+    "topicName": "Autoscaling",
+    "definition": "Automatically increasing or decreasing compute resources based on demand (CPU, memory, queue length).",
+    "usage": "Scale application capacity during peak load and reduce costs during off-peak.",
+    "useCase": "Handling variable AI workloads, maintaining performance while optimizing cost.",
+    "example": "When queue length exceeds 100, autoscale adds 10 more Function instances; when queue drops below 10, scale down."
+  },
+  "Caching": {
+    "topicName": "Caching",
+    "definition": "Storing computed results in fast-access memory to avoid reprocessing identical requests.",
+    "usage": "Reduce API calls, latency, and cost by returning cached results for repeated queries.",
+    "useCase": "Reducing OpenAI costs for repeated questions, speeding up sentiment analysis of common phrases.",
+    "example": "A chatbot caches results from frequently asked questions, reducing Azure OpenAI API calls by 40%."
+  },
+  "Idempotent Processing": {
+    "topicName": "Idempotent Processing",
+    "definition": "Designing code so that processing the same request multiple times produces the same result.",
+    "usage": "Enable safe retries without data duplication or side effects.",
+    "useCase": "Reliable event processing, handling network retries, ensuring data consistency.",
+    "example": "A payment function includes an idempotency key; calling it twice with the same key only charges once."
+  },
+  "Dead-Letter Queue": {
+    "topicName": "Dead-Letter Queue (DLQ)",
+    "definition": "A queue for messages that fail to process after maximum retry attempts.",
+    "usage": "Capture failed messages for analysis and manual intervention.",
+    "useCase": "Handling messages with corrupted data, missing dependencies, or permanent failures.",
+    "example": "A document processing queue moves unreadable PDFs to a DLQ for manual review."
+  },
+  "Throttling": {
+    "topicName": "Throttling",
+    "definition": "Limiting the rate of requests sent to a service to prevent overload.",
+    "usage": "Protect downstream services from spikes and stay within API quotas.",
+    "useCase": "Rate-limiting API calls to Azure OpenAI, protecting databases from connection storms.",
+    "example": "An API gateway limits each client to 100 requests per minute to Azure AI Language service."
+  },
+  "Request Quota": {
+    "topicName": "Request Quota",
+    "definition": "Hard limit on the number of API requests a client or application can make.",
+    "usage": "Enforce usage limits and prevent abuse.",
+    "useCase": "Limiting free-tier users to 1000 requests/day, protecting production systems.",
+    "example": "The Azure OpenAI subscription is limited to 10,000 tokens per minute to manage costs."
+  },
+  "Grounding": {
+    "topicName": "Grounding",
+    "definition": "Restricting AI-generated responses to factual information from trusted sources (e.g., company docs).",
+    "usage": "Reduce hallucination; ensure outputs align with verified data.",
+    "useCase": "Building trusted customer support chatbots, generating accurate financial reports.",
+    "example": "A support chatbot only answers from grounded company policies, avoiding made-up product features."
+  },
+  "Hallucination": {
+    "topicName": "Hallucination",
+    "definition": "When an AI model generates plausible-sounding but false or fabricated information.",
+    "usage": "Understand limitations of GenAI; use grounding + RAG to mitigate.",
+    "useCase": "Why you should use RAG instead of pure OpenAI for factual requirements.",
+    "example": "A chatbot claims your product has a feature it doesn't have because the model hallucinated."
+  },
+  "Token": {
+    "topicName": "Token (LLM Token)",
+    "definition": "Smallest unit of text processed by a language model, roughly 1 token ≈ 4 characters or 0.75 words.",
+    "usage": "Azure OpenAI pricing is based on prompt tokens + completion tokens; monitor total usage.",
+    "useCase": "Estimating API costs, setting token limits, optimizing prompt efficiency.",
+    "example": "A 100-word prompt costs ~75 tokens; a 100-word response costs ~75 tokens, totaling 150 tokens * price/token."
+  },
+  "Prompt Engineering": {
+    "topicName": "Prompt Engineering",
+    "definition": "Technique of crafting input prompts to elicit desired outputs from generative models.",
+    "usage": "Improve accuracy, reduce costs, and guide model behavior through better prompts.",
+    "useCase": "Getting structured outputs from OpenAI, reducing token usage, improving response quality.",
+    "example": "Instead of 'Summarize this', a better prompt is 'Summarize in 3 sentences, highlighting risks and cost impact'."
+  },
+  "Temperature": {
+    "topicName": "Temperature (LLM Sampling)",
+    "definition": "Parameter (0.0–2.0) controlling randomness: 0 = deterministic, 1 = balanced, 2 = very random.",
+    "usage": "Lower temperature for consistent, factual responses; higher for creative outputs.",
+    "useCase": "Setting temperature 0.2 for invoice extraction, 1.5 for creative brainstorming.",
+    "example": "A customer support chatbot uses temperature 0.1 for consistent, grounded answers; a creative writing tool uses 1.8."
+  },
+  "Whisper": {
+    "topicName": "Whisper (OpenAI Speech Model)",
+    "definition": "Multilingual speech recognition model capable of transcribing audio in multiple languages.",
+    "usage": "Transcribe audio with high accuracy in diverse language contexts.",
+    "useCase": "Global call center transcription, multilingual meeting notes, accessible media.",
+    "example": "A multilingual support center uses Whisper to transcribe customer calls in English, Spanish, Mandarin, etc."
+  },
+  "DALL-E": {
+    "topicName": "DALL-E",
+    "definition": "OpenAI's image generation model that creates images from text descriptions.",
+    "usage": "Generate marketing images, product mockups, or illustrations from text prompts.",
+    "useCase": "Creating product visuals, conceptual graphics, personalized marketing materials.",
+    "example": "An e-commerce platform uses DALL-E to generate placeholder product images for new categories."
+  },
+  "GPT-4": {
+    "topicName": "GPT-4",
+    "definition": "OpenAI's advanced language model with improved reasoning, accuracy, and ability to handle complex tasks.",
+    "usage": "Handle complex reasoning, code generation, detailed summarization, and multimodal inputs.",
+    "useCase": "Complex customer support queries, code review, detailed content generation.",
+    "example": "A legal tech platform uses GPT-4 to analyze and summarize complex contracts."
+  },
+  "Responsible AI": {
+    "topicName": "Responsible AI",
+    "definition": "Framework for developing AI systems that are transparent, fair, accountable, and aligned with human values.",
+    "usage": "Audit for bias, ensure explainability, reduce harm, maintain user trust.",
+    "useCase": "Hiring systems (avoiding demographic bias), lending decisions (transparency), healthcare (safety).",
+    "example": "A hiring chatbot is audited to ensure it doesn't systematically reject candidates from certain demographics."
+  },
+  "Bias": {
+    "topicName": "Bias (AI Bias)",
+    "definition": "Systematic unfairness in AI model outputs (e.g., disproportionately negative outcomes for protected groups).",
+    "usage": "Test models for bias; mitigate through balanced training data and fairness constraints.",
+    "useCase": "Preventing discriminatory lending or hiring decisions, ensuring equitable service.",
+    "example": "A facial recognition system is found to be less accurate for darker skin tones; retraining data is rebalanced."
+  },
+  "Explainability": {
+    "topicName": "Explainability (AI Interpretability)",
+    "definition": "Ability to understand why an AI model made a specific decision or prediction.",
+    "usage": "Provide transparency to users and regulators; build trust and compliance.",
+    "useCase": "Explaining loan denials, justifying content moderation, auditing AI decisions.",
+    "example": "A credit risk model explains to an applicant: 'Loan declined due to debt-to-income ratio exceeding 43% and insufficient credit history.'"
+  },
+  "Monitoring and Observability": {
+    "topicName": "Monitoring and Observability",
+    "definition": "Continuous observation of system metrics (latency, errors, resource usage) and application health.",
+    "usage": "Detect anomalies, troubleshoot issues, track performance trends, and optimize.",
+    "useCase": "Detecting AI model degradation, tracking API costs, identifying bottlenecks.",
+    "example": "Application Insights alerts on a 20% increase in Azure OpenAI API latency, triggering investigation."
+  },
+  "Model Drift": {
+    "topicName": "Model Drift",
+    "definition": "Degradation in model performance over time due to changing data patterns or distribution shifts.",
+    "usage": "Monitor for drift; retrain or update models when performance drops.",
+    "useCase": "Detecting when a sentiment model's accuracy drops due to new slang or language changes.",
+    "example": "A fraud detection model's accuracy drops from 95% to 88% over 6 months due to evolved fraud tactics; retraining is triggered."
+  },
+  "A/B Testing": {
+    "topicName": "A/B Testing",
+    "definition": "Controlled experiment comparing two versions (A and B) to measure which performs better.",
+    "usage": "Test new models, prompts, or service configurations before full rollout.",
+    "useCase": "Comparing two Azure OpenAI models for customer support, testing different sentiment analysis thresholds.",
+    "example": "An app serves 50% of users with GPT-4 and 50% with GPT-3.5; after 1 week, GPT-4 shows 15% higher satisfaction."
+  },
+  "Fallback Strategy": {
+    "topicName": "Fallback Strategy",
+    "definition": "Plan to gracefully degrade service or switch to an alternative when the primary system fails.",
+    "usage": "Maintain availability when Azure AI services are down or overloaded.",
+    "useCase": "Using cached responses when the API times out, switching to a simpler model when quota is exceeded.",
+    "example": "When Azure OpenAI quota is exceeded, the system falls back to cached responses or a simpler template-based answer."
+  },
+  "SLA": {
+    "topicName": "Service Level Agreement (SLA)",
+    "definition": "Contract specifying guaranteed uptime and performance levels (e.g., 99.9% availability).",
+    "usage": "Understand service guarantees and plan accordingly.",
+    "useCase": "Choosing Azure services with required uptime for mission-critical applications.",
+    "example": "Azure OpenAI guarantees 99.9% availability; a mission-critical app requires redundancy for higher reliability."
+  },
+  "Disaster Recovery": {
+    "topicName": "Disaster Recovery",
+    "definition": "Plan and procedures to restore services and data after a major failure or outage.",
+    "usage": "Design multi-region deployment, backup strategies, and failover procedures.",
+    "useCase": "Ensuring business continuity when an Azure region goes down.",
+    "example": "AI service is deployed in East US and West US; if East US fails, traffic automatically switches to West US."
+  },
+  "Compliance": {
+    "topicName": "Compliance",
+    "definition": "Adherence to laws, regulations, and standards (e.g., GDPR, HIPAA, SOC 2).",
+    "usage": "Design systems to meet regulatory requirements for data handling, privacy, and security.",
+    "useCase": "Processing EU user data (GDPR), health records (HIPAA), or financial data (PCI-DSS).",
+    "example": "An app processing EU customer data uses Private Endpoints and data residency settings to comply with GDPR."
+  },
+  "Retention Policy": {
+    "topicName": "Retention Policy",
+    "definition": "Rules for how long data is kept before automatic deletion.",
+    "usage": "Minimize storage costs and privacy risk by deleting old data.",
+    "useCase": "Deleting old logs after 90 days, purging transcripts after compliance period expires.",
+    "example": "Call transcripts are kept for 1 year for quality assurance, then automatically deleted to reduce storage costs."
+  },
+  "Audit Log": {
+    "topicName": "Audit Log",
+    "definition": "Record of all actions taken on a system (who, what, when, where) for compliance and troubleshooting.",
+    "usage": "Track access and changes to critical systems and data.",
+    "useCase": "Proving that sensitive data wasn't accessed, tracking who called an AI service.",
+    "example": "An audit log shows that on 2024-01-15 at 10:30 AM, user john.doe accessed 500 customer records from the API."
+  }
+}

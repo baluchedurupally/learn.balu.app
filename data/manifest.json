@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "course": {
+    "code": "AI-102",
+    "title": "Designing and Implementing a Microsoft Azure AI Solution",
+    "goal": "Crack AI-102 via repeatable lesson flow: ELI5 \u2192 Build \u2192 Code \u2192 Operate"
+  },
+  "domains": [
+    {
+      "key": "plan",
+      "label": "Plan & Architect"
+    },
+    {
+      "key": "safety",
+      "label": "Moderation"
+    },
+    {
+      "key": "vision",
+      "label": "Vision"
+    },
+    {
+      "key": "language",
+      "label": "Language & Bots"
+    },
+    {
+      "key": "speech",
+      "label": "Speech & Translate"
+    },
+    {
+      "key": "docs",
+      "label": "Knowledge & Docs"
+    },
+    {
+      "key": "genai",
+      "label": "Azure OpenAI & RAI"
+    },
+    {
+      "key": "ops",
+      "label": "Operate & Exam"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "num": 1,
+      "domain": "plan",
+      "domainLabel": "Plan Azure AI Solutions",
+      "title": "Plan Azure AI Solutions",
+      "examWeight": "25-30%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-02",
+      "num": 2,
+      "domain": "plan",
+      "domainLabel": "Design AI Architectures",
+      "title": "Design AI Architectures",
+      "examWeight": "25-30%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-03",
+      "num": 3,
+      "domain": "plan",
+      "domainLabel": "Manage and Secure AI Solutions",
+      "title": "Manage and Secure AI Solutions",
+      "examWeight": "10-15%",
+      "topicsCount": 5
+    },
+    {
+      "id": "lesson-04",
+      "num": 4,
+      "domain": "safety",
+      "domainLabel": "Moderate Text Content",
+      "title": "Moderate Text Content",
+      "examWeight": "10-15%",
+      "topicsCount": 5
+    },
+    {
+      "id": "lesson-05",
+      "num": 5,
+      "domain": "safety",
+      "domainLabel": "Moderate Image Content",
+      "title": "Moderate Image Content",
+      "examWeight": "10-15%",
+      "topicsCount": 5
+    },
+    {
+      "id": "lesson-06",
+      "num": 6,
+      "domain": "vision",
+      "domainLabel": "Analyze Images with Pre-Built Models",
+      "title": "Analyze Images with Pre-Built Models",
+      "examWeight": "10-15%",
+      "topicsCount": 6
+    },
+    {
+      "id": "lesson-07",
+      "num": 7,
+      "domain": "vision",
+      "domainLabel": "Create Custom Computer Vision Models",
+      "title": "Create Custom Computer Vision Models",
+      "examWeight": "15-20%",
+      "topicsCount": 6
+    },
+    {
+      "id": "lesson-08",
+      "num": 8,
+      "domain": "vision",
+      "domainLabel": "Analyze Video Content",
+      "title": "Analyze Video Content",
+      "examWeight": "10-15%",
+      "topicsCount": 5
+    },
+    {
+      "id": "lesson-09",
+      "num": 9,
+      "domain": "language",
+      "domainLabel": "Process Text with Azure AI Language",
+      "title": "Process Text with Azure AI Language",
+      "examWeight": "15-20%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-10",
+      "num": 10,
+      "domain": "language",
+      "domainLabel": "Build Conversational AI with Bots",
+      "title": "Build Conversational AI with Bots",
+      "examWeight": "15-20%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-11",
+      "num": 11,
+      "domain": "speech",
+      "domainLabel": "Implement Speech-to-Text Solutions",
+      "title": "Implement Speech-to-Text Solutions",
+      "examWeight": "10-15%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-12",
+      "num": 12,
+      "domain": "speech",
+      "domainLabel": "Deploy Text-to-Speech Solutions",
+      "title": "Deploy Text-to-Speech Solutions",
+      "examWeight": "10-15%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-13",
+      "num": 13,
+      "domain": "speech",
+      "domainLabel": "Translate and Localize Content",
+      "title": "Translate and Localize Content",
+      "examWeight": "10-15%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-14",
+      "num": 14,
+      "domain": "docs",
+      "domainLabel": "Deploy Knowledge Mining Solutions",
+      "title": "Deploy Knowledge Mining Solutions",
+      "examWeight": "20-25%",
+      "topicsCount": 8
+    },
+    {
+      "id": "lesson-15",
+      "num": 15,
+      "domain": "docs",
+      "domainLabel": "Extract Data from Documents",
+      "title": "Extract Data from Documents",
+      "examWeight": "15-20%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-16",
+      "num": 16,
+      "domain": "genai",
+      "domainLabel": "Leverage Azure OpenAI Services",
+      "title": "Leverage Azure OpenAI Services",
+      "examWeight": "20-25%",
+      "topicsCount": 9
+    },
+    {
+      "id": "lesson-17",
+      "num": 17,
+      "domain": "genai",
+      "domainLabel": "Optimize Generative AI Models",
+      "title": "Optimize Generative AI Models",
+      "examWeight": "15-20%",
+      "topicsCount": 6
+    },
+    {
+      "id": "lesson-18",
+      "num": 18,
+      "domain": "genai",
+      "domainLabel": "Implement Responsible AI Practices",
+      "title": "Implement Responsible AI Practices",
+      "examWeight": "10-15%",
+      "topicsCount": 6
+    },
+    {
+      "id": "lesson-19",
+      "num": 19,
+      "domain": "ops",
+      "domainLabel": "Monitor and Optimize AI Solutions",
+      "title": "Monitor and Optimize AI Solutions",
+      "examWeight": "10-15%",
+      "topicsCount": 7
+    },
+    {
+      "id": "lesson-20",
+      "num": 20,
+      "domain": "ops",
+      "domainLabel": "Prepare for the AI-102 Exam",
+      "title": "Prepare for the AI-102 Exam",
+      "examWeight": "Exam Prep",
+      "topicsCount": 12
+    }
+  ]
+}

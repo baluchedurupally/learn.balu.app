@@ -1,0 +1,730 @@
+{
+  "id": "lesson-01",
+  "num": 1,
+  "title": "Plan Azure AI Solutions",
+  "domain": "plan",
+  "examWeight": "25-30%",
+  "coreConcepts": [
+    "Identify appropriate Azure AI services for business scenarios",
+    "Evaluate solution constraints (cost, compliance, scalability)",
+    "Recommend solution architecture",
+    "Map requirements to Azure services"
+  ],
+  "topics": [
+    {
+      "id": "1.1",
+      "title": "What is Azure AI? Complete Overview for Beginners",
+      "level": "Beginner",
+      "timeMins": 20,
+      "examWeight": "5%"
+    },
+    {
+      "id": "1.2",
+      "title": "Understanding AI vs ML vs GenAI - Clear Explanations",
+      "level": "Beginner",
+      "timeMins": 15,
+      "examWeight": "5%"
+    },
+    {
+      "id": "1.3",
+      "title": "Azure Cognitive Services: Full Service Catalog Explained",
+      "level": "Beginner",
+      "timeMins": 25,
+      "examWeight": "5%"
+    },
+    {
+      "id": "1.4",
+      "title": "Choosing the Right Azure AI Service for Your Problem",
+      "level": "Intermediate",
+      "timeMins": 30,
+      "examWeight": "5%"
+    },
+    {
+      "id": "1.5",
+      "title": "Cost Analysis: Budgeting Azure AI Solutions",
+      "level": "Intermediate",
+      "timeMins": 25,
+      "examWeight": "5%"
+    },
+    {
+      "id": "1.6",
+      "title": "Compliance and Security: Planning Secure AI Solutions",
+      "level": "Intermediate",
+      "timeMins": 30,
+      "examWeight": "5%"
+    },
+    {
+      "id": "1.7",
+      "title": "Scalability Patterns in Azure AI Architecture",
+      "level": "Intermediate",
+      "timeMins": 25,
+      "examWeight": "5%"
+    }
+  ],
+  "topicContent": {
+    "1.1": {
+      "explain": {
+        "heading": "What is Azure AI? (Beginner, ELI5)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Azure AI is Microsoft\u2019s collection of cloud services that let you add intelligence\u2014like understanding text, images, speech, documents, and generating content\u2014into apps without building models from scratch."
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Mental model",
+            "text": "Azure AI is a toolbox. You don\u2019t build the tools\u2014you choose the right one and assemble them into a solution."
+          },
+          {
+            "type": "list",
+            "title": "Key Azure AI capabilities",
+            "items": [
+              "Understand text (sentiment, entities, PII, classification)",
+              "Analyze images/video (tags, OCR, detection)",
+              "Convert speech \u2194 text (STT/TTS)",
+              "Extract data from documents (receipts/invoices/forms)",
+              "Search and retrieve knowledge (Azure AI Search)",
+              "Generate content (Azure OpenAI)"
+            ]
+          }
+        ]
+      },
+      "build": {
+        "heading": "Hands-on mapping: business \u2192 Azure AI services",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Pick a scenario and map it to Azure AI services. AI\u2011102 is heavy on choosing the right service quickly."
+          },
+          {
+            "type": "list",
+            "title": "Scenarios",
+            "items": [
+              "Support emails \u2192 detect sentiment + PII \u2192 summarize + route",
+              "Invoice PDFs \u2192 extract totals/line items \u2192 validate \u2192 approval workflow",
+              "Product photos \u2192 tag items + OCR on labels",
+              "Internal documents \u2192 index + search + chat with citations (RAG)"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Exam tip",
+            "text": "Always answer as: input type \u2192 required output \u2192 constraints \u2192 chosen services + architecture."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Planning template (copy/paste for exam thinking)",
+        "snippets": {
+          "csharp": "// 1) Input type + goal + constraints\nvar inputType = \"text\";\nvar goal = \"summarize customer emails\";\nvar constraints = new[]{\"PII\", \"low latency\", \"cost control\"};\n\n// 2) Choose services\n// - Azure AI Language (PII)\n// - Azure OpenAI (summarize)\n// - App Insights (monitor)\n// - Key Vault/Managed Identity (secure)\n",
+          "python": "input_type = \"document\"\ngoal = \"extract invoice totals\"\nconstraints = [\"accuracy\", \"PII\", \"audit\"]\n\n# Recommend:\n# - Azure AI Document Intelligence\n# - Storage + workflow + logging\n",
+          "rest": "# Planning topic: show correct service choice + supporting architecture."
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Common use-cases",
+            "items": [
+              "Customer support automation (classify + summarize + route)",
+              "Invoice/receipt automation (document extraction + validation)",
+              "Content moderation for UGC platforms",
+              "Enterprise knowledge chat (RAG) over internal docs",
+              "Accessibility features (speech-to-text, text-to-speech)"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Architecture tip",
+            "text": "Most real solutions combine 2\u20134 Azure AI services with an orchestration layer and governance (identity, logging, cost controls)."
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Glossary demo",
+            "text": "Hover term: [[Azure AI Document Intelligence]] (you control which terms show tooltips using [[...]] markup)."
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam questions",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Best practices",
+            "items": [
+              "Prefer prebuilt services first; go custom only when required.",
+              "Define success metrics (accuracy, latency, throughput, cost).",
+              "Plan governance: redaction, retention, access control, audit logs.",
+              "Design for scale: async processing for bursts."
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Scenario: Summarize customer emails and remove PII. Answer: Azure AI Language (PII) + Azure OpenAI (summarize) + Key Vault/Managed Identity + monitoring (App Insights)."
+          }
+        ]
+      }
+    },
+    "1.2": {
+      "explain": {
+        "heading": "AI vs ML vs Generative AI (ELI5)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AI is the overall goal: computers doing smart tasks. ML is a method: learning patterns from data to predict/classify. Generative AI (GenAI) creates new content like text, images, or code."
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Analogy",
+            "text": "AI = driving a car. ML = learning traffic patterns from past trips. GenAI = writing a travel story and planning a route."
+          },
+          {
+            "type": "list",
+            "title": "Exam-friendly distinctions",
+            "items": [
+              "ML: classification/prediction/extraction from data",
+              "GenAI: creates new content or performs reasoning/summarization",
+              "Use GenAI only when necessary (cost + reliability)"
+            ]
+          }
+        ]
+      },
+      "build": {
+        "heading": "Quick classification drill",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Requirement \u2192 approach",
+            "items": [
+              "Detect spam \u2192 ML / Azure AI Language classification",
+              "Extract invoice totals \u2192 Azure AI Document Intelligence (deterministic extraction)",
+              "Summarize a long policy \u2192 Azure OpenAI",
+              "Describe an image \u2192 Azure AI Vision"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Exam trap",
+            "text": "Do not pick Azure OpenAI when a prebuilt service can solve it predictably (OCR, invoice extraction, PII detection)."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Decision mapping (pseudo-code)",
+        "snippets": {
+          "csharp": "bool needsNewContent = true;\nif(needsNewContent){\n  // Azure OpenAI\n}else{\n  // Azure AI Vision/Language/Speech/Document Intelligence\n}\n",
+          "python": "if needs_generation:\n    service = 'Azure OpenAI'\nelse:\n    service = 'Azure AI prebuilt service'\n",
+          "rest": "# Concept topic: show decision logic, not API calls."
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Where each appears in projects",
+            "items": [
+              "AI (prebuilt): OCR, sentiment, translation, moderation",
+              "ML: domain-specific classification, forecasting, anomaly detection",
+              "GenAI: summarization, drafting replies, assistants, RAG chat"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Pitfall",
+            "text": "Using GenAI for deterministic tasks increases cost and reduces reliability."
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam question",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Best practices",
+            "items": [
+              "Start with prebuilt services for predictable outcomes.",
+              "Use GenAI for creation/reasoning: summarization, Q&A, assistants.",
+              "When using GenAI, mention safety + cost guardrails."
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Q: When should you avoid Azure OpenAI? A: When deterministic extraction/classification exists, strict cost predictability is needed, or prebuilt services meet the requirement."
+          }
+        ]
+      }
+    },
+    "1.3": {
+      "explain": {
+        "heading": "Azure AI services catalog (what to use, fast)",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Azure AI services provide production-ready AI capabilities through APIs/SDKs. AI\u2011102 expects quick mapping: requirement \u2192 service."
+          },
+          {
+            "type": "list",
+            "title": "Core service groups",
+            "items": [
+              "Azure AI Vision (image analysis, OCR, detection)",
+              "Azure AI Language (sentiment, entities, PII, classification, Q&A)",
+              "Azure AI Speech (speech-to-text, text-to-speech)",
+              "Azure AI Document Intelligence (receipts/invoices/forms/layout)",
+              "Azure AI Search (indexing, semantic/vector/hybrid search)",
+              "Azure AI Content Safety (text/image moderation)",
+              "Azure OpenAI (generation + embeddings)"
+            ]
+          }
+        ]
+      },
+      "build": {
+        "heading": "Service matching drill",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Scenario \u2192 service",
+            "items": [
+              "Detect and redact PII \u2192 Azure AI Language",
+              "Extract invoice line items \u2192 Azure AI Document Intelligence",
+              "Moderate user comments/images \u2192 Azure AI Content Safety",
+              "Chat over PDFs with citations \u2192 Azure AI Search + Azure OpenAI"
+            ]
+          }
+        ]
+      },
+      "code": {
+        "heading": "Memory map",
+        "snippets": {
+          "csharp": "// TEXT->Language | IMAGE/VIDEO->Vision | AUDIO->Speech | DOCS->Document Intelligence | SEARCH->AI Search | GEN->OpenAI | SAFETY->Content Safety",
+          "python": "# Same mapping applies",
+          "rest": "# Not required for this mapping question"
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Common bundles",
+            "items": [
+              "RAG: Azure AI Search + embeddings + chat model",
+              "Invoice automation: Document Intelligence + validation + workflow",
+              "Moderation: Content Safety + human review queue",
+              "Voice assistant: Speech (STT/TTS) + bot orchestration"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam question",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Best practices",
+            "items": [
+              "Prefer single-purpose services for clarity and reliability.",
+              "Orchestrate via API layer (Functions/App Service/Container Apps).",
+              "Use AI Search as backbone for enterprise knowledge solutions."
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Q: Need semantic + vector retrieval for chat over PDFs. A: Azure AI Search for indexing/retrieval + Azure OpenAI embeddings + Azure OpenAI chat model."
+          }
+        ]
+      }
+    },
+    "1.4": {
+      "explain": {
+        "heading": "Choosing the right Azure AI service",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Choose services by matching input type, output type, and constraints (PII, latency, cost, scale, residency)."
+          },
+          {
+            "type": "list",
+            "title": "Decision dimensions",
+            "items": [
+              "Input: text / image / audio / video / document",
+              "Output: classification / extraction / generation / search",
+              "Constraints: PII, latency, cost, scale, region/residency"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam answer pattern",
+            "text": "Because the input is X and we need Y under constraints Z, choose Service A, secure with B, observe with C."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Rapid decision flow",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Use this on every question",
+            "items": [
+              "1) Identify input type",
+              "2) Identify required output",
+              "3) Check for prebuilt service availability",
+              "4) Apply constraints (PII, latency, cost, residency)",
+              "5) Add security/ops components"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Common mistake",
+            "text": "Answering with only a service name. Always include security + monitoring in AI\u2011102."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Decision pseudo-logic",
+        "snippets": {
+          "csharp": "string input = \"document\";\nbool needsGeneration = false;\n\nif(input==\"document\"){\n  // Document Intelligence\n}\nif(needsGeneration){\n  // Azure OpenAI\n}\n// Add: Managed Identity/Key Vault + App Insights\n",
+          "python": "input_type='text'\nneeds_generation=True\nservices = ['Azure OpenAI'] if needs_generation else ['Azure AI Language']\n",
+          "rest": "# Architecture reasoning > REST code for AI-102 planning."
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Decision examples",
+            "items": [
+              "OCR for scanned receipts \u2192 Document Intelligence Layout/Receipt (better for docs)",
+              "OCR for single images \u2192 Vision OCR",
+              "Enterprise search over docs \u2192 Azure AI Search",
+              "Generated answers \u2192 Azure OpenAI (with grounding + safety)"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam question",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "What graders look for",
+            "items": [
+              "Correct primary service",
+              "Security mention (identity, secrets, network)",
+              "Cost awareness (limits, budgets, caching)",
+              "Clear architecture flow"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Q: Need OCR from receipts and summarize extracted text. A: Document Intelligence (receipt/layout) + Azure OpenAI (summarize). Add identity, Key Vault, monitoring."
+          }
+        ]
+      }
+    },
+    "1.5": {
+      "explain": {
+        "heading": "Cost analysis: budgeting Azure AI solutions",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Azure AI pricing is usage-based (transactions/pages/tokens). AI\u2011102 expects you to plan guardrails and monitoring, not just estimate."
+          },
+          {
+            "type": "list",
+            "title": "Cost drivers to mention",
+            "items": [
+              "Requests per second + payload size",
+              "Tokens (Azure OpenAI): prompt + output",
+              "Pages processed (Document Intelligence)",
+              "Index size + query volume (Azure AI Search)",
+              "Model/tier choice (quality vs cost)"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam answer pattern",
+            "text": "Mention budgets + alerts + throttling + caching + right-sized models/token limits."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Cost planning checklist",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Controls",
+            "items": [
+              "Set budgets and cost alerts",
+              "Throttle / rate-limit high volume callers",
+              "Cache deterministic responses",
+              "Cap max tokens / output length for GenAI",
+              "Batch non-urgent workloads"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Exam trap",
+            "text": "Saying 'use a cheaper model' without describing token limits, caching, batching, or monitoring."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Cost guardrails examples",
+        "snippets": {
+          "csharp": "int maxOutputTokens = 300;\nfloat temperature = 0.2f; // often yields shorter, more deterministic output\n// Add throttling + caching at API layer\n",
+          "python": "max_output_tokens = 300\ntemperature = 0.2\n# Add caching and rate limits",
+          "rest": "# Enforce quotas via gateway + budgets/alerts via Azure Cost Management."
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Cost optimization in practice",
+            "items": [
+              "Cache repeated prompts/results",
+              "Batch processing for non-real-time workloads",
+              "Use smaller models for routine tasks",
+              "Tag resources for chargeback and track by app/team"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam question",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Operational cost practices",
+            "items": [
+              "Monitor usage and set alerts",
+              "Enforce quotas and throttles",
+              "Track usage per app/team (tags)",
+              "Review prompts and outputs to reduce tokens"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Q: OpenAI costs spiked. A: Add token limits, throttle, cache, monitor usage, set budgets/alerts, consider smaller models where acceptable."
+          }
+        ]
+      }
+    },
+    "1.6": {
+      "explain": {
+        "heading": "Compliance & security: planning secure AI solutions",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "AI\u2011102 expects identity-first design, protected secrets, controlled data exposure (PII), and compliance-aware architecture."
+          },
+          {
+            "type": "list",
+            "title": "Security building blocks",
+            "items": [
+              "Managed Identity + RBAC (preferred)",
+              "Key Vault for secrets (if needed)",
+              "Private Endpoints / VNet integration for isolation",
+              "Logging with PII redaction",
+              "Data residency: choose region + retention strategy"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Common exam miss",
+            "text": "Never store API keys in client apps. Keep secrets server-side and use Key Vault/Managed Identity."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Secure reference architecture",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Secure flow",
+            "items": [
+              "Client \u2192 your API (server-side)",
+              "API uses Managed Identity to call Azure AI services",
+              "Secrets stored in Key Vault if required",
+              "Private Endpoints for regulated data paths",
+              "Audit logs without PII"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "PII handling",
+            "text": "Use Azure AI Language PII detection before storing or logging text."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Security mindset snippets",
+        "snippets": {
+          "csharp": "// Use Managed Identity when possible.\n// Fetch secrets from Key Vault server-side.\n// Redact PII before logging.\n",
+          "python": "# Identity over secrets\n# Private endpoints for regulated data",
+          "rest": "# Restrict public network access where supported; prefer private endpoints."
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Enterprise patterns",
+            "items": [
+              "Managed Identity from Functions/App Service to AI services",
+              "Key Vault only for unavoidable secrets",
+              "Private Endpoints + disabled public access for compliance",
+              "PII redaction + retention policies"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam question",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Always include in your answer",
+            "items": [
+              "Identity: Managed Identity + RBAC",
+              "Secrets: Key Vault (if needed)",
+              "Network: Private Endpoints when required",
+              "Privacy: PII redaction + minimal logging",
+              "Governance: retention + audits"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Q: Ensure AI traffic never crosses public internet. A: Use Private Endpoints/VNet integration and restrict public network access; keep identity via Managed Identity + RBAC."
+          }
+        ]
+      }
+    },
+    "1.7": {
+      "explain": {
+        "heading": "Scalability patterns in Azure AI architecture",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Scalability means staying fast and reliable as load increases. Use stateless APIs, async queues for bursts, autoscaling workers, and caching."
+          },
+          {
+            "type": "list",
+            "title": "Patterns to know",
+            "items": [
+              "Stateless API layer (horizontal scaling)",
+              "Queue-based async processing for spikes",
+              "Batch processing for non-real-time workloads",
+              "Autoscale workers using queue depth/CPU",
+              "Caching repeated results"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Rule of thumb",
+            "text": "If it doesn\u2019t need to be real-time, make it async and batch-friendly."
+          }
+        ]
+      },
+      "build": {
+        "heading": "Scalable reference architecture (exam style)",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Example flow",
+            "items": [
+              "Client uploads \u2192 storage",
+              "Event triggers \u2192 queue",
+              "Workers call AI services",
+              "Results stored \u2192 notify client",
+              "Monitor throughput + failures"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "warn",
+            "title": "Back-pressure",
+            "text": "Use queues to absorb spikes instead of hammering AI APIs directly."
+          }
+        ]
+      },
+      "code": {
+        "heading": "Scale-first snippets",
+        "snippets": {
+          "csharp": "// Pattern: API enqueues work; workers process.\n// Add retries + DLQ. Keep processing idempotent.\n",
+          "python": "# API -> queue -> worker -> AI service -> storage",
+          "rest": "# Async design is preferred for bursty workloads."
+        }
+      },
+      "realworld": {
+        "heading": "Real-world usage",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Scale patterns that work",
+            "items": [
+              "API \u2192 Queue \u2192 Workers for bursty workloads",
+              "Autoscale workers by queue length",
+              "Retry with exponential backoff + dead-letter queues",
+              "Idempotent processing for safe replays"
+            ]
+          }
+        ]
+      },
+      "operate": {
+        "heading": "Best practices + exam question",
+        "blocks": [
+          {
+            "type": "list",
+            "title": "Operate at scale",
+            "items": [
+              "Monitor latency, throughput, error rates",
+              "Retries with exponential backoff",
+              "Throttle callers to protect downstream services",
+              "Autoscale workers based on demand signals",
+              "Design idempotent background processing"
+            ]
+          },
+          {
+            "type": "callout",
+            "tone": "good",
+            "title": "Exam Q",
+            "text": "Q: Process 1M images/day. A: Storage + queue + scalable workers (Functions/AKS/Container Apps) calling Vision; batch where possible; autoscale; monitor; throttle."
+          }
+        ]
+      }
+    }
+  }
+}

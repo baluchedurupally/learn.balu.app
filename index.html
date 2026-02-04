@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-102 – One-of-a-Kind Learning Lab (Data-driven)</title>
+  <meta name="description" content="Data-driven AI-102 learning portal: ELI5 → Build → Code → Operate. Offline-friendly. GitHub Pages ready." />
+  <style>
+
+    :root{
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --text:#111827;
+      --border:#e5e7eb;
+      --shadow:0 10px 22px rgba(15,23,42,0.10);
+      --brand:#2563eb;
+      --brand2:#1d4ed8;
+      --chip:#e5e7eb;
+      --good:#dcfce7;
+      --goodText:#15803d;
+      --warn:#fff7ed;
+      --warnText:#9a3412;
+      --danger:#fee2e2;
+      --dangerText:#991b1b;
+      --codeBg:#0b1020;
+      --codeText:#e5e7eb;
+      --codeMuted:#94a3b8;
+      --focus: 0 0 0 3px rgba(37,99,235,0.25);
+    }
+    [data-theme="dark"]{
+      --bg:#0b1020;
+      --card:#0f172a;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --border:#1f2937;
+      --shadow:0 16px 30px rgba(0,0,0,0.35);
+      --chip:#111827;
+      --codeBg:#070a14;
+      --codeText:#e5e7eb;
+      --codeMuted:#94a3b8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .app{
+      height:100vh;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      border-right:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(37,99,235,0.10), transparent 36%);
+      padding:14px 14px 10px;
+      overflow:auto;
+    }
+    .brandRow{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:10px;
+    }
+    .brand{
+      display:flex; flex-direction:column;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.05rem;
+      letter-spacing:-0.02em;
+    }
+    .brand .sub{
+      margin-top:2px;
+      font-size:0.78rem;
+      color:var(--muted);
+    }
+    .iconBtn{
+      border:1px solid var(--border);
+      background:var(--card);
+      color:var(--text);
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+      box-shadow:var(--shadow);
+      display:flex; align-items:center; gap:8px;
+    }
+    .iconBtn:hover{outline:none; box-shadow:var(--shadow), var(--focus)}
+    .searchBox{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:10px 10px;
+      box-shadow:var(--shadow);
+      margin:10px 0 12px;
+    }
+    .searchBox input{
+      width:100%;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size:0.9rem;
+    }
+    .chipsRow{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin:8px 0 10px;
+    }
+    .chip{
+      border:1px solid var(--border);
+      background:var(--chip);
+      color:var(--text);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:0.78rem;
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip.active{
+      background:var(--brand);
+      border-color:var(--brand);
+      color:#fff;
+    }
+
+    .navSectionTitle{
+      margin:12px 4px 6px;
+      font-size:0.72rem;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+    }
+    .lessonList{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .lessonItem{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:10px 10px;
+      box-shadow:var(--shadow);
+      cursor:pointer;
+      transition: transform 0.08s ease;
+    }
+    .lessonItem:hover{ transform: translateY(-1px); outline:none; box-shadow:var(--shadow), var(--focus) }
+    .lessonItem.active{ border-color: rgba(37,99,235,0.55); box-shadow:var(--shadow), var(--focus) }
+    .lessonTop{
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .lessonTitle{
+      font-size:0.9rem;
+      font-weight:650;
+      line-height:1.15;
+    }
+    .pill{
+      font-size:0.72rem;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background: rgba(148,163,184,0.12);
+      white-space:nowrap;
+    }
+    .lessonMeta{
+      margin-top:6px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:0.76rem;
+    }
+    .miniDot{opacity:0.6}
+    .progressRow{
+      margin-top:8px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .bar{
+      flex:1;
+      height:8px;
+      border-radius:999px;
+      background: rgba(148,163,184,0.18);
+      overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .bar > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--brand), #22c55e);
+    }
+    .pct{font-size:0.75rem; color:var(--muted); min-width:42px; text-align:right}
+
+    /* Main */
+    .main{
+      overflow:auto;
+      padding:18px 18px 34px;
+    }
+    .topHeader{
+      display:flex; gap:12px; align-items:flex-start; justify-content:space-between; flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .hero{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .hero h2{
+      margin:0;
+      font-size:1.35rem;
+      letter-spacing:-0.02em;
+    }
+    .hero .crumbs{
+      color:var(--muted);
+      font-size:0.85rem;
+    }
+    .hero .crumbs span{opacity:0.65}
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    button.btn{
+      background:var(--brand);
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:10px 12px;
+      font-size:0.82rem;
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      box-shadow:var(--shadow);
+      transition: transform 0.08s ease, box-shadow 0.15s ease;
+    }
+    button.btn:hover{ background:var(--brand2); transform: translateY(-1px); box-shadow:var(--shadow), var(--focus) }
+    button.btn.secondary{
+      background:var(--card);
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+    button.btn.secondary:hover{ background: rgba(148,163,184,0.10); }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px 14px;
+      box-shadow:var(--shadow);
+    }
+    .cardHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .cardTitle{
+      font-size:0.98rem;
+      font-weight:650;
+    }
+    .badge{
+      font-size:0.75rem;
+      padding:2px 8px;
+      border-radius:999px;
+      background: rgba(37,99,235,0.12);
+      color: var(--brand);
+      border:1px solid rgba(37,99,235,0.25);
+      white-space:nowrap;
+    }
+    .sectionTitle{
+      margin:10px 0 6px;
+      font-size:0.74rem;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+    }
+    .text{
+      font-size:0.92rem;
+      line-height:1.55;
+      color:var(--text);
+    }
+    .callout{
+      border-radius:16px;
+      padding:10px 10px;
+      border:1px solid var(--border);
+      background: rgba(148,163,184,0.10);
+      margin-top:10px;
+    }
+    .callout.good{ background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.25) }
+    .callout.warn{ background: rgba(249,115,22,0.12); border-color: rgba(249,115,22,0.25) }
+    .callout.danger{ background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.25) }
+    .callout .title{
+      font-weight:700; font-size:0.85rem; margin-bottom:4px;
+    }
+
+    /* Tabs */
+    .tabs{
+      display:flex; gap:8px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .tab{
+      background:var(--chip);
+      border:1px solid var(--border);
+      color:var(--text);
+      border-radius:999px;
+      padding:7px 10px;
+      font-size:0.78rem;
+      cursor:pointer;
+    }
+    .tab.active{
+      background:var(--brand);
+      border-color:var(--brand);
+      color:#fff;
+    }
+
+    /* Code + Playground */
+    .codeWrap{
+      margin-top:10px;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      background: var(--codeBg);
+      color: var(--codeText);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+    }
+    .codeTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 10px;
+      border-bottom:1px solid rgba(255,255,255,0.06);
+    }
+    .codeTop .muted{ color: var(--codeMuted); font-size:0.78rem }
+    .toggleRow{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+    .smallBtn{
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--codeText);
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:0.75rem;
+      cursor:pointer;
+    }
+    .smallBtn.active{
+      background: rgba(37,99,235,0.65);
+      border-color: rgba(37,99,235,0.85);
+    }
+    pre{
+      margin:0;
+      padding:12px 12px;
+      overflow:auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:0.82rem;
+      line-height:1.55;
+      white-space:pre;
+    }
+    .playground{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .pgCard{
+      border-radius:16px;
+      border:1px solid var(--border);
+      padding:10px 10px;
+      background: rgba(148,163,184,0.06);
+    }
+    textarea{
+      width:100%;
+      min-height:130px;
+      resize:vertical;
+      border-radius:12px;
+      border:1px solid var(--border);
+      padding:10px;
+      background:var(--card);
+      color:var(--text);
+      outline:none;
+      font-size:0.88rem;
+      line-height:1.45;
+    }
+    textarea:focus, input:focus, select:focus, .lessonItem:focus, .chip:focus, .tab:focus, .iconBtn:focus, .btn:focus, .smallBtn:focus{
+      box-shadow: var(--focus);
+    }
+    .pgOut{
+      min-height:130px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      padding:10px;
+      background:var(--card);
+      color:var(--text);
+      font-size:0.88rem;
+      line-height:1.45;
+      white-space:pre-wrap;
+    }
+    .muted{
+      color:var(--muted);
+      font-size:0.85rem;
+      line-height:1.45;
+    }
+
+    /* Right rail */
+    .railItem{ margin-top:10px; }
+    .kpi{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:8px;
+      margin-top:8px;
+    }
+    .kpiBox{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:10px;
+      background: rgba(148,163,184,0.06);
+    }
+    .kpiLabel{
+      font-size:0.72rem;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:0.10em;
+    }
+    .kpiVal{
+      margin-top:4px;
+      font-size:0.95rem;
+      font-weight:750;
+    }
+    .checklist{
+      display:flex; flex-direction:column; gap:8px; margin-top:8px;
+    }
+    .chk{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(148,163,184,0.06);
+      cursor:pointer;
+      user-select:none;
+    }
+    .chk input{ margin-top:3px; cursor:pointer }
+    .footer{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:0.8rem;
+      text-align:right;
+    }
+
+    /* Dashboard collapse */
+    .dashboardCard{
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+    .dashboardCard.collapsed{
+      flex: 0 0 auto;
+    }
+    .dashboardCard.collapsed .dashboardContent{
+      display: none;
+    }
+    .dashboardCard.collapsed .cardHeader{
+      border-bottom: none;
+    }
+    .collapseBtn{
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.2s ease;
+    }
+    .collapseBtn:hover{
+      color: var(--text);
+      background: rgba(148,163,184,0.12);
+    }
+
+    /* Glossary search panel */
+    .glossarySearch{
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .glossarySearchInput{
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .glossarySearchInput:focus{
+      box-shadow: var(--focus);
+    }
+    .glossaryResults{
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .glossaryResultItem{
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(148,163,184,0.06);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .glossaryResultItem:hover{
+      background: rgba(37,99,235,0.12);
+      border-color: rgba(37,99,235,0.35);
+      box-shadow: var(--shadow);
+    }
+    .glossaryResultItem .glossTermName{
+      font-weight: 700;
+      color: var(--brand);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .glossaryResultItem .glossTermDef{
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .glossaryNoResults{
+      padding: 20px 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    
+    .glossaryDetail{
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .glossBackBtn{
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--brand);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      transition: all 0.15s ease;
+    }
+    .glossBackBtn:hover{
+      background: rgba(37,99,235,0.1);
+      border-color: var(--brand);
+    }
+    .glossSearchAgainBtn{
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--brand);
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-top: 20px;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+    .glossSearchAgainBtn:hover{
+      background: rgba(37,99,235,0.1);
+      border-color: var(--brand);
+    }
+    
+    .glossDetailTitle{
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--brand);
+      margin-bottom: 14px;
+    }
+    
+    .glossDetailSection{
+      margin-bottom: 14px;
+    }
+    
+    .glossDetailLabel{
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    
+    .glossDetailValue{
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    /* Mobile */
+    @media (max-width: 1100px){
+      .app{ grid-template-columns: 1fr; }
+      .sidebar{ position:sticky; top:0; z-index:10; border-right:none; border-bottom:1px solid var(--border); }
+      .grid{ grid-template-columns: 1fr; }
+      .playground{ grid-template-columns: 1fr; }
+    }
+  
+  
+  .topicBar{ display:flex; align-items:center; flex-wrap:wrap; gap:8px;  align-items:center; gap:8px; }
+  .topicBar .metaTitle{ margin:0; }
+  
+  /* Topic header inline label + chips */
+  .topicHeader{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .topicHeader .metaTitle{ margin:0; }
+
+  /* Extra: topic list panel */
+
+  .topicBar{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; 
+    margin-top:10px;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .topicBtn{
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius: 999px;
+    padding:7px 10px;
+    cursor:pointer;
+    box-shadow: var(--shadow);
+    font-size: 0.78rem;
+    color: var(--text);
+  }
+  .topicBtn.active{
+    background: rgba(37,99,235,0.12);
+    border-color: rgba(37,99,235,0.35);
+    box-shadow: var(--shadow), var(--focus);
+  }
+  .topicMetaLine{
+    margin-top:6px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .inlinePills{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .inlinePills .pill{ background: rgba(148,163,184,0.10); }
+  
+  /* Glossary popup */
+  .glossPop{
+    position: fixed;
+    z-index: 10000;
+    width: min(600px, calc(100vw - 24px));
+    max-height: min(80vh, 600px);
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 18px 55px rgba(0,0,0,0.25);
+    padding: 12px 12px;
+    display: none;
+  }
+  @media (max-width: 768px){
+    .glossPop{
+      width: calc(100vw - 24px);
+      max-height: calc(100vh - 48px);
+    }
+  }
+  .glossPop .gTitle{ font-weight: 900; margin-bottom: 10px; font-size: 1.1rem; color: var(--brand); }
+  .glossPop .gLine{ margin-top: 12px; }
+  .glossPop .gLabel{ color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; margin-bottom: 4px; }
+  .glossPop .gVal{ margin-top: 4px; line-height: 1.5; font-size: 0.9rem; color: var(--text); word-wrap: break-word; }
+  .glossPop .gClose{
+    float: right;
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 10px;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  /* Glossary link style */
+  .glossTerm{ color:#2563eb; cursor:pointer; text-decoration: underline; text-underline-offset: 2px; text-decoration-style: dotted; }
+  .glossTerm:hover{ filter: brightness(0.95); }
+  
+  /* Share dropdown styles */
+  .shareDropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .shareMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    margin-top: 8px;
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    padding: 6px;
+    min-width: auto;
+  }
+  .shareOption {
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shareOption:first-child {
+    border-radius: 6px;
+  }
+  .shareOption:last-child {
+    border-radius: 6px;
+  }
+  .shareOption:hover {
+    background: var(--hover);
+  }
+  
+  /* Icon-only button style */
+  .btn.iconOnly {
+    min-width: auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+  }
+  
+  /* Actions container responsive */
+  .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  /* Mobile responsive adjustments */
+  @media (max-width: 768px) {
+    .topHeader {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero {
+      width: 100%;
+    }
+    .actions {
+      width: 100%;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+    .btn.iconOnly {
+      width: 36px;
+      height: 36px;
+      font-size: 1rem;
+    }
+    .shareMenu {
+      margin-top: 4px;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <div class="app" id="app" data-theme="light">
+    <aside class="sidebar" aria-label="AI-102 navigation">
+      <div class="brandRow">
+        <div class="brand">
+          <h1 id="brandTitle">AI-102 Learning Lab</h1>
+          <div class="sub" id="brandSub">Data-driven • 20 lessons • ELI5 → Build → Code → Operate</div>
+        </div>
+        <button class="iconBtn" id="themeBtn" title="Toggle theme">
+          <span id="themeIcon">🌞</span><span class="muted" id="themeLabel">Light</span>
+        </button>
+      </div>
+
+      <div class="searchBox" role="search">
+        <input id="searchInput" placeholder="Search lessons, terms, labs (e.g., RAG, Key Vault, Content Safety)..." />
+      </div>
+
+      <div class="chipsRow" id="domainChips"></div>
+
+      <div class="navSectionTitle">Lessons</div>
+      <div class="lessonList" id="lessonList"></div>
+
+      <div class="navSectionTitle">Quick actions</div>
+      <div class="chipsRow">
+        <div class="chip" id="jumpHome">🏠 Home</div>
+        <div class="chip" id="jumpExam">🧪 Exam Mode</div>
+        <div class="chip" id="jumpDemos">🧰 Demo Gallery</div>
+        <div class="chip" id="resetProgress">🧹 Reset Progress</div>
+      </div>
+
+      <div class="footer">
+        Tip: Use <strong>/</strong> to search • <strong>g</strong> then <strong>l</strong> = lessons • <strong>t</strong> = theme
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topHeader">
+        <div class="hero">
+          <h2 id="pageTitle">Welcome</h2>
+          <div class="crumbs" id="crumbs">AI-102 <span>›</span> <span id="crumbLesson">Home</span></div>
+        </div>
+        <div class="actions">
+          <div class="shareDropdown">
+            <button class="btn secondary" id="shareBtn">📤 Share</button>
+            <div class="shareMenu" id="shareMenu" style="display: none;">
+              <button class="shareOption" id="shareCopy" title="Copy link">📋</button>
+              <button class="shareOption" id="shareWhatsapp" title="Share on WhatsApp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.99 1.522c-1.54.92-2.783 2.379-3.343 4.092-.486 1.6-.455 3.425.135 5.007.68 1.85 1.965 3.401 3.546 4.43 1.822 1.197 4.041 1.748 6.269 1.748 2.205 0 4.409-.527 6.26-1.565 1.55-.902 2.812-2.319 3.387-3.975.475-1.42.499-3.146.076-4.688-.574-2.185-1.92-4.022-3.701-5.143-1.595-1.001-3.605-1.428-5.539-1.428z"/></svg>
+              </button>
+              <button class="shareOption" id="shareLinkedin" title="Share on LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.469v6.766z"/></svg>
+              </button>
+              <button class="shareOption" id="shareFacebook" title="Share on Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </button>
+              <button class="shareOption" id="shareTwitter" title="Share on Twitter/X">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.633l-5.19-6.791-5.966 6.791h-3.307l7.735-8.835L2.564 2.25h6.801l4.691 6.2 5.388-6.2zM17.15 18.75h1.828L5.566 4.1H3.62l13.53 14.65z"/></svg>
+              </button>
+            </div>
+          </div>
+          <button class="btn secondary" id="startFocusBtn">🎯 Focus Mode</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card" aria-label="Lesson content">
+          <div class="cardHeader">
+            <div class="cardTitle" id="lessonHeadline">AI-102: Designing & Implementing a Microsoft Azure AI Solution</div>
+            <div class="badge" id="lessonBadge">Course</div>
+          </div>
+
+          <div class="text" id="lessonIntro"></div>
+
+          <!-- Topics within a lesson -->
+          <div class="topicHeader" id="topicHeader" style="display:none;">
+            <span class="metaTitle" id="topicLabel" style="margin-right:10px;">Topic</span>
+            <div class="topicBar" id="topicBar"></div>
+          </div>
+          <div class="topicMetaLine" id="topicMeta" style="display:none;"></div>
+
+          <div class="tabs" id="tabs"></div>
+          <div id="tabBody"></div>
+        </section>
+
+        <aside class="card" aria-label="Glossary search">
+          <div class="cardHeader">
+            <div class="cardTitle">Glossary</div>
+            <div class="badge">Reference</div>
+          </div>
+
+          <div class="glossarySearch">
+            <input type="text" class="glossarySearchInput" id="glossarySearchInput" placeholder="Search glossary (e.g., RAG, Key Vault, PII)..." />
+            <div class="glossaryResults" id="glossaryResults"></div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+<script>
+/**
+ * DATA-DRIVEN PORTAL (static-host friendly)
+ * - data/manifest.json lists domains + lessons
+ * - data/lesson-XX.json contains topics + content blocks/snippets
+ *
+ * Hosting:
+ * - Put index.html + data/* in the same folder.
+ * - Works on GitHub Pages / Cloudflare Pages.
+ */
+
+const LS_KEY = "ai102_onepage_state_v2";
+const DASHBOARD_COLLAPSED_KEY = "ai102_dashboard_collapsed";
+const state = loadState();
+
+let MANIFEST = null;
+let DOMAINS = [];
+let LESSONS = [];
+let ACTIVE_LESSON = null;
+let GLOSSARY = {};      // loaded lesson json
+let ACTIVE_TOPIC_ID = null;    // topic within lesson
+let GLOSSARY_ITEMS = [];  // cache for fast search
+let GLOSSARY_MODE = false;  // true when in glossary view, false when in lesson view
+let PREVIOUS_LESSON_ID = null;  // store lesson to return from glossary
+let PREVIOUS_TOPIC_ID = null;  // store topic to return from glossary
+let PREVIOUS_TAB = null;  // store which tab was active (explain, build, code, realworld, operate)
+let PREVIOUS_SCROLL_POSITION = 0;  // store scroll position to restore when returning from glossary
+
+function defaultState(){
+  return {
+    theme: "light",
+    activeDomain: "all",
+    activeLessonId: "home",
+    activeTab: "explain",
+    lang: "csharp",
+    focusMode: false,
+    doneLessons: {},
+    checklist: {}, // key: lessonId|topicId -> { itemKey -> bool }
+    streak: { lastDay: null, count: 0 }
+  };
+}
+function loadState(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return defaultState();
+    return { ...defaultState(), ...JSON.parse(raw) };
+  }catch{ return defaultState(); }
+}
+function saveState(){
+  localStorage.setItem(LS_KEY, JSON.stringify(state));
+  renderSidebarProgress();
+}
+
+const $ = (id) => document.getElementById(id);
+const app = $("app");
+const domainChips = $("domainChips");
+const lessonList = $("lessonList");
+const searchInput = $("searchInput");
+
+const pageTitle = $("pageTitle");
+const crumbLesson = $("crumbLesson");
+const lessonHeadline = $("lessonHeadline");
+const lessonBadge = $("lessonBadge");
+const lessonIntro = $("lessonIntro");
+const tabsEl = $("tabs");
+const tabBody = $("tabBody");
+const checklistEl = $("checklist");
+
+const topicBar = $("topicBar");
+const topicMeta = $("topicMeta");
+
+async function loadManifest(){
+  const res = await fetch("./data/manifest.json", { cache: "no-store" });
+  if(!res.ok) throw new Error("Failed to load manifest.json");
+  MANIFEST = await res.json();
+  DOMAINS = MANIFEST.domains || [];
+  LESSONS = MANIFEST.lessons || [];
+  $("brandTitle").textContent = `${MANIFEST.course.code} Learning Lab`;
+  $("brandSub").textContent = `Data-driven • ${LESSONS.length} lessons • ELI5 → Build → Code → Operate`;
+}
+
+function normalizeStateWithManifest(){
+  // If localStorage has old/invalid domain ids, reset so lessons don't disappear.
+  const validDomains = new Set((DOMAINS||[]).map(d => d.id));
+  if(state.activeDomain !== "all" && !validDomains.has(state.activeDomain)){
+    state.activeDomain = "all";
+  }
+  // Safety: if lesson id invalid, go home
+  const validLessonIds = new Set((LESSONS||[]).map(l => l.id));
+  if(state.activeLessonId && !["home","exam","demos"].includes(state.activeLessonId) && !validLessonIds.has(state.activeLessonId)){
+    state.activeLessonId = "home";
+  }
+}
+
+
+async function loadLesson(lessonId){
+  const res = await fetch(`./data/${lessonId}.json`, { cache: "no-store" });
+  if(!res.ok) throw new Error(`Failed to load ${lessonId}.json`);
+  ACTIVE_LESSON = await res.json();
+  // pick first topic by default
+  ACTIVE_TOPIC_ID = (ACTIVE_LESSON.topics && ACTIVE_LESSON.topics[0] && ACTIVE_LESSON.topics[0].id) || null;
+}
+
+async function loadGlossary(){
+  // Try fetch (works on http/https). If running as file://, fetch may fail — fallback to embedded JSON.
+  try{
+    var res = await fetch("./data/glossary.json", { cache: "no-store" });
+    if(res && res.ok){
+      GLOSSARY = await res.json();
+      buildGlossaryIndex();
+      return;
+    }
+  }catch(e){
+    // ignore
+  }
+  try{
+    var el = document.getElementById("embeddedGlossary");
+    if(el && el.textContent){
+      GLOSSARY = JSON.parse(el.textContent);
+      buildGlossaryIndex();
+    }
+  }catch(e2){
+    // ignore
+  }
+}
+
+function buildGlossaryIndex(){
+  GLOSSARY_ITEMS = Object.keys(GLOSSARY).map(key => ({
+    key,
+    name: GLOSSARY[key].topicName || key,
+    definition: GLOSSARY[key].definition || "",
+    usage: GLOSSARY[key].usage || "",
+    useCase: GLOSSARY[key].useCase || "",
+    example: GLOSSARY[key].example || "",
+    searchText: (key + " " + (GLOSSARY[key].topicName || "") + " " + (GLOSSARY[key].definition || "")).toLowerCase()
+  }));
+  renderGlossaryResults("");
+}
+
+function renderGlossaryResults(query){
+  const resultsContainer = $("glossaryResults");
+  if(!resultsContainer) return;
+  
+  let filtered = GLOSSARY_ITEMS;
+  
+  // If we came from clicking a term, try exact match first
+  if(GLOSSARY_MODE && query.trim()){
+    const queryLower = query.toLowerCase().trim();
+    const exactMatch = GLOSSARY_ITEMS.find(item => 
+      item.key.toLowerCase() === queryLower || 
+      item.name.toLowerCase() === queryLower
+    );
+    
+    if(exactMatch){
+      // Show full explanation for exact match directly
+      resultsContainer.innerHTML = "";
+      
+      // Add back button if in glossary mode
+      if(PREVIOUS_LESSON_ID){
+        const backBtn = document.createElement("button");
+        backBtn.className = "glossBackBtn";
+        backBtn.textContent = "← Back to Lesson";
+        backBtn.addEventListener("click", ()=>{
+          GLOSSARY_MODE = false;
+          // Clear search box and results
+          const glossarySearchInput = $("glossarySearchInput");
+          if(glossarySearchInput) glossarySearchInput.value = "";
+          resultsContainer.innerHTML = "";
+          
+          openLesson(PREVIOUS_LESSON_ID);
+          if(PREVIOUS_TOPIC_ID){
+            ACTIVE_TOPIC_ID = PREVIOUS_TOPIC_ID;
+          }
+          if(PREVIOUS_TAB){
+            state.activeTab = PREVIOUS_TAB;
+          }
+          renderMain();
+          renderLessons();
+          // Scroll to the active topic element
+          setTimeout(() => {
+            const topicElement = document.querySelector(`[data-topic-id="${ACTIVE_TOPIC_ID}"]`);
+            if(topicElement){
+              topicElement.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              window.scrollTo(0, PREVIOUS_SCROLL_POSITION);
+            }
+          }, 200);
+        });
+        resultsContainer.appendChild(backBtn);
+      }
+      
+      const detailDiv = document.createElement("div");
+      detailDiv.className = "glossaryDetail";
+      detailDiv.innerHTML = `
+        <div class="glossDetailTitle">${escapeHtml(exactMatch.name)}</div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Definition</div>
+          <div class="glossDetailValue">${escapeHtml(exactMatch.definition)}</div>
+        </div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Usage</div>
+          <div class="glossDetailValue">${escapeHtml(exactMatch.usage)}</div>
+        </div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Use Case</div>
+          <div class="glossDetailValue">${escapeHtml(exactMatch.useCase)}</div>
+        </div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Example</div>
+          <div class="glossDetailValue">${escapeHtml(exactMatch.example)}</div>
+        </div>
+      `;
+      resultsContainer.appendChild(detailDiv);
+      return;
+    }
+  }
+  
+  // For manual search, show partial matches
+  if(query.trim()){
+    const q = query.toLowerCase();
+    filtered = GLOSSARY_ITEMS.filter(item => item.searchText.includes(q));
+  }
+
+  if(filtered.length === 0){
+    resultsContainer.innerHTML = '<div class="glossaryNoResults">No glossary items found. Try a different search.</div>';
+    return;
+  }
+
+  resultsContainer.innerHTML = "";
+  
+  // Add back button if in glossary mode (coming from a lesson)
+  if(GLOSSARY_MODE && PREVIOUS_LESSON_ID){
+    const backBtn = document.createElement("button");
+    backBtn.className = "glossBackBtn";
+    backBtn.textContent = "← Back to Lesson";
+    backBtn.addEventListener("click", ()=>{
+      GLOSSARY_MODE = false;
+      // Clear search box and results
+      const glossarySearchInput = $("glossarySearchInput");
+      if(glossarySearchInput) glossarySearchInput.value = "";
+      resultsContainer.innerHTML = "";
+      
+      openLesson(PREVIOUS_LESSON_ID);
+      if(PREVIOUS_TOPIC_ID){
+        ACTIVE_TOPIC_ID = PREVIOUS_TOPIC_ID;
+      }
+      if(PREVIOUS_TAB){
+        state.activeTab = PREVIOUS_TAB;
+      }
+      renderMain();
+      renderLessons();
+      // Scroll to the active topic element
+      setTimeout(() => {
+        const topicElement = document.querySelector(`[data-topic-id="${ACTIVE_TOPIC_ID}"]`);
+        if(topicElement){
+          topicElement.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo(0, PREVIOUS_SCROLL_POSITION);
+        }
+      }, 200);
+    });
+    resultsContainer.appendChild(backBtn);
+  }
+  
+  // Show list of results (for manual search with multiple matches)
+  filtered.forEach(item => {
+    const el = document.createElement("div");
+    el.className = "glossaryResultItem";
+    el.innerHTML = `
+      <div class="glossTermName">${escapeHtml(item.name)}</div>
+      <div class="glossTermDef">${escapeHtml(item.definition.substring(0, 100))}${item.definition.length > 100 ? "..." : ""}</div>
+    `;
+    el.addEventListener("click", ()=>{
+      // Display full details inline
+      resultsContainer.innerHTML = "";
+      
+      // Re-add back button at top
+      if(GLOSSARY_MODE && PREVIOUS_LESSON_ID){
+        const backBtn = document.createElement("button");
+        backBtn.className = "glossBackBtn";
+        backBtn.textContent = "← Back to Lesson";
+        backBtn.addEventListener("click", ()=>{
+          GLOSSARY_MODE = false;
+          // Clear search box and results
+          const glossarySearchInput = $("glossarySearchInput");
+          if(glossarySearchInput) glossarySearchInput.value = "";
+          resultsContainer.innerHTML = "";
+          
+          openLesson(PREVIOUS_LESSON_ID);
+          if(PREVIOUS_TOPIC_ID){
+            ACTIVE_TOPIC_ID = PREVIOUS_TOPIC_ID;
+          }
+          if(PREVIOUS_TAB){
+            state.activeTab = PREVIOUS_TAB;
+          }
+          renderMain();
+          renderLessons();
+          // Scroll to the active topic element
+          setTimeout(() => {
+            const topicElement = document.querySelector(`[data-topic-id="${ACTIVE_TOPIC_ID}"]`);
+            if(topicElement){
+              topicElement.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              window.scrollTo(0, PREVIOUS_SCROLL_POSITION);
+            }
+          }, 200);
+        });
+        resultsContainer.appendChild(backBtn);
+      }
+      
+      const detailDiv = document.createElement("div");
+      detailDiv.className = "glossaryDetail";
+      detailDiv.innerHTML = `
+        <div class="glossDetailTitle">${escapeHtml(item.name)}</div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Definition</div>
+          <div class="glossDetailValue">${escapeHtml(item.definition)}</div>
+        </div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Usage</div>
+          <div class="glossDetailValue">${escapeHtml(item.usage)}</div>
+        </div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Use Case</div>
+          <div class="glossDetailValue">${escapeHtml(item.useCase)}</div>
+        </div>
+        
+        <div class="glossDetailSection">
+          <div class="glossDetailLabel">Example</div>
+          <div class="glossDetailValue">${escapeHtml(item.example)}</div>
+        </div>
+        
+        <button class="glossSearchAgainBtn">← Search again</button>
+      `;
+      resultsContainer.appendChild(detailDiv);
+      
+      // Add search again button handler
+      const searchAgainBtn = detailDiv.querySelector(".glossSearchAgainBtn");
+      if(searchAgainBtn){
+        searchAgainBtn.addEventListener("click", ()=>{
+          renderGlossaryResults(query);
+        });
+      }
+    });
+    resultsContainer.appendChild(el);
+  });
+}
+
+ /******** Sidebar ********/
+function renderDomainChips(){
+  domainChips.innerHTML = "";
+  domainChips.appendChild(chip("All", "all", state.activeDomain==="all", () => { state.activeDomain="all"; saveState(); renderLessons(); }));
+  DOMAINS.forEach(d => {
+    domainChips.appendChild(chip(d.label, d.key, state.activeDomain===d.key, () => {
+      state.activeDomain = d.key;
+      saveState();
+      renderLessons();
+    }));
+  });
+}
+function chip(label, key, active, onClick){
+  const el = document.createElement("div");
+  el.className = "chip" + (active ? " active" : "");
+  el.tabIndex = 0;
+  el.textContent = label;
+  el.addEventListener("click", onClick);
+  el.addEventListener("keydown", (e)=> { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); onClick(); } });
+  return el;
+}
+function renderLessons(){
+  const q = (searchInput.value || "").trim().toLowerCase();
+  lessonList.innerHTML = "";
+  const filtered = LESSONS.filter(l => {
+    const dom = state.activeDomain || "all";
+    const domainOk = dom==="all" ? true : l.domain===dom;
+    const searchOk = !q ? true : (
+      (l.title||"").toLowerCase().includes(q) ||
+      (l.domainLabel||"").toLowerCase().includes(q) ||
+      (l.examWeight||"").toLowerCase().includes(q)
+    );
+    return domainOk && searchOk;
+  });
+  filtered.forEach(l => lessonList.appendChild(lessonItem(l)));
+  if(filtered.length===0){
+    const empty = document.createElement("div");
+    empty.className="muted";
+    empty.style.padding="6px 4px";
+    empty.textContent="No results. Try a different keyword.";
+    lessonList.appendChild(empty);
+  }
+  renderSidebarProgress();
+}
+function lessonItem(l){
+  const el = document.createElement("div");
+  el.className = "lessonItem" + (state.activeLessonId===l.id ? " active" : "");
+  el.tabIndex = 0;
+  const done = !!state.doneLessons[l.id];
+  const domainLabel = DOMAINS.find(d=>d.key===l.domain)?.label || l.domainLabel || l.domain;
+  el.innerHTML = `
+    <div class="lessonTop">
+      <div class="lessonTitle">${l.num}. ${escapeHtml(l.title)}</div>
+      <span class="pill">${done ? "Done ✅" : (l.examWeight || "Lesson")}</span>
+    </div>
+    <div class="lessonMeta">
+      <span>${escapeHtml(domainLabel)}</span><span class="miniDot">•</span>
+      <span>${escapeHtml(l.topicsCount ?? "-")} topics</span><span class="miniDot">•</span>
+      <span>${escapeHtml(l.examWeight || "")}</span>
+    </div>
+    <div class="progressRow">
+      <div class="bar"><div style="width:${lessonCompletionPct(l.id)}%"></div></div>
+      <div class="pct">${lessonCompletionPct(l.id)}%</div>
+    </div>
+  `;
+  el.addEventListener("click", ()=> openLesson(l.id));
+  el.addEventListener("keydown", (e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openLesson(l.id); } });
+  return el;
+}
+function lessonCompletionPct(lessonId){
+  if(state.doneLessons[lessonId]) return 100;
+  // % across all topic checklists in that lesson
+  const keys = Object.keys(state.checklist).filter(k => k.startsWith(lessonId+"|"));
+  if(keys.length===0) return 0;
+  const items = baseChecklist();
+  let doneCount = 0;
+  let totalCount = 0;
+  keys.forEach(k => {
+    const ck = state.checklist[k] || {};
+    totalCount += items.length;
+    doneCount += items.filter(i => ck[i.key]).length;
+  });
+  return totalCount ? Math.round((doneCount/totalCount)*100) : 0;
+}
+function renderSidebarProgress(){
+  const doneCount = Object.values(state.doneLessons).filter(Boolean).length;
+  const badgeEl = $("overallBadge");
+  if(badgeEl) badgeEl.textContent = `${Math.round((doneCount/LESSONS.length)*100)}%`;
+}
+
+/******** Main ********/
+async function openLesson(id){
+  state.activeLessonId = id;
+  state.activeTab = "explain";
+  state.focusMode = true;  // Enable focus mode when opening a lesson
+  // Force lesson info open when first landing to a lesson
+  localStorage.setItem("ai102_lessoninfo_open", true);
+  await loadLesson(id);
+  saveState();
+  syncUrl();
+  renderMain();
+  renderLessons();
+  // Update UI to reflect focus mode
+  document.querySelector(".sidebar").style.display = "none";
+  document.querySelector(".app").style.gridTemplateColumns = "1fr";
+}
+
+function renderMain(){
+  const id = state.activeLessonId;
+  if(id === "home"){ setHome(); return; }
+  if(id === "exam"){ setExamMode(); return; }
+  if(id === "demos"){ setDemos(); return; }
+
+  const meta = LESSONS.find(x=>x.id===id);
+  if(!meta || !ACTIVE_LESSON){ setHome(); return; }
+
+  pageTitle.textContent = `Lesson ${meta.num}`;
+  crumbLesson.textContent = meta.title;
+  lessonHeadline.textContent = `${meta.num}. ${meta.title}`;
+  lessonBadge.textContent = DOMAINS.find(d=>d.key===meta.domain)?.label || "Lesson";
+
+  const core = (ACTIVE_LESSON.coreConcepts||[]).map(x=>`<li>${escapeHtml(x)}</li>`).join("");
+  const lessonInfoOpen = localStorage.getItem("ai102_lessoninfo_open") !== "false";
+  lessonIntro.innerHTML = `
+    <details class="metaAccordion" ${lessonInfoOpen ? "open" : ""}>
+      <summary>
+        <span>Lesson info</span>
+        <span class="accordionIcon" aria-hidden="true">${lessonInfoOpen ? "-" : "+"}</span>
+      </summary>
+      <div class="metaBody">
+        <div class="metaGrid">
+          <div>
+            <div class="metaTitle">Exam weight</div>
+            <div class="text"><strong>${escapeHtml(meta.examWeight || "")}</strong></div>
+          </div>
+          ${core ? `<div>
+            <div class="metaTitle">Core concepts</div>
+            <ul class="text">${core}</ul>
+          </div>` : ""}
+          <div>
+            <div class="callout good">
+              <div class="title">How to study this lesson</div>
+              <div class="text">Complete each topic in order: Explain → Build → Code → Real world → Operate. Check off the topic checklist. Repeat.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+  `;
+
+  // Attach toggle event to save Lesson Info state
+  const lessonInfoDetails = lessonIntro.querySelector(".metaAccordion");
+  if(lessonInfoDetails){
+    lessonInfoDetails.addEventListener("toggle", (e)=>{
+      localStorage.setItem("ai102_lessoninfo_open", e.target.open);
+    });
+  }
+
+  renderTopicsBar();
+  renderTabs();
+}
+
+function renderTopicsBar(){
+  const topics = ACTIVE_LESSON.topics || [];
+  const topicLabel = $("topicLabel");
+  const topicHeader = $("topicHeader");
+  if(!topics.length){
+    if(topicHeader) topicHeader.style.display="none";
+    topicMeta.style.display="none";
+    return;
+  }
+  if(topicHeader) topicHeader.style.display="flex";
+  topicMeta.style.display="block";
+  topicBar.innerHTML="";
+  if(!ACTIVE_TOPIC_ID) ACTIVE_TOPIC_ID = topics[0].id;
+
+  topics.forEach((t, i) => {
+    const btn = document.createElement("button");
+    btn.className = "topicBtn" + (ACTIVE_TOPIC_ID===t.id ? " active" : "");
+    btn.textContent = t.id;
+    btn.title = t.title;
+    btn.addEventListener("click", ()=>{
+      ACTIVE_TOPIC_ID = t.id;
+      saveState();
+      syncUrl();  // Update URL to reflect the new topic
+      renderTopicsBar();
+      renderTabBody();
+      renderChecklist();
+    });
+    topicBar.appendChild(btn);
+  });
+
+  const activeTopic = topics.find(x=>x.id===ACTIVE_TOPIC_ID);
+  topicMeta.innerHTML = `
+    <strong>${escapeHtml(activeTopic.title)}</strong>
+    <div class="inlinePills">
+      <span class="pill">${escapeHtml(activeTopic.level)}</span>
+      <span class="pill">${escapeHtml(activeTopic.timeMins)} min</span>
+      <span class="pill">${escapeHtml(activeTopic.examWeight)}</span>
+    </div>
+  `;
+}
+
+function renderTabs(){
+  const tabKeys = ["explain","build","code","realworld","operate"];
+  const tabLabels = { explain:"Explain (ELI5)", build:"Build (Hands-on)", code:"Code (SDK + REST)", realworld:"Real world usage", operate:"Operate (Best Practices)" };
+  tabsEl.innerHTML="";
+  tabKeys.forEach(k=>{
+    const btn = document.createElement("button");
+    btn.className = "tab" + (state.activeTab===k ? " active" : "");
+    btn.textContent = tabLabels[k];
+    btn.addEventListener("click", ()=>{
+      state.activeTab = k;
+      saveState();
+      syncUrl();  // Update URL to reflect the new tab
+      [...tabsEl.querySelectorAll(".tab")].forEach(x=>x.classList.remove("active"));
+      btn.classList.add("active");
+      // Close lesson info when switching tabs
+      const lessonInfoDetails = lessonIntro.querySelector(".metaAccordion");
+      if(lessonInfoDetails && lessonInfoDetails.open){
+        lessonInfoDetails.open = false;
+        localStorage.setItem("ai102_lessoninfo_open", false);
+      }
+      renderTabBody();
+    });
+    tabsEl.appendChild(btn);
+  });
+  renderTabBody();
+}
+
+function getTopicContent(topicId){
+  const tc = ACTIVE_LESSON.topicContent || {};
+  return tc[topicId] || null;
+}
+
+function renderTabBody(){
+  const topics = ACTIVE_LESSON.topics || [];
+  const activeTopic = topics.find(x=>x.id===ACTIVE_TOPIC_ID);
+  const content = getTopicContent(ACTIVE_TOPIC_ID);
+  
+  // Add data-topic-id attribute for scroll restoration
+  tabBody.setAttribute("data-topic-id", ACTIVE_TOPIC_ID);
+
+  // If no content yet, show an "authoring checklist"
+  if(!content){
+    tabBody.innerHTML = `
+      <div class="sectionTitle">This topic is scaffolded</div>
+      <div class="callout warn">
+        <div class="title">Add content in data/${escapeHtml(ACTIVE_LESSON.id)}.json</div>
+        <div class="text">
+          Create <code>topicContent["${escapeHtml(ACTIVE_TOPIC_ID)}"]</code> with <strong>explain/build/operate blocks</strong> and <strong>code snippets</strong>.
+          Keep it consistent for exam speed.
+        </div>
+      </div>
+      <div class="sectionTitle">Topic</div>
+      <div class="text"><strong>${escapeHtml(activeTopic?.title || ACTIVE_TOPIC_ID)}</strong></div>
+      <div class="sectionTitle">Authoring template</div>
+      <div class="codeWrap">
+        <div class="codeTop">
+          <div class="muted">Copy this JSON into lesson file</div>
+          <div class="toggleRow"><button class="smallBtn" id="copyTplBtn">Copy</button></div>
+        </div>
+        <pre id="tplBlock">${escapeHtml(authoringTemplate(ACTIVE_TOPIC_ID))}</pre>
+      </div>
+    `;
+    $("copyTplBtn")?.addEventListener("click", async ()=>{
+      await navigator.clipboard.writeText(authoringTemplate(ACTIVE_TOPIC_ID));
+      toast("Template copied ✅");
+    });
+    return;
+  }
+
+  const t = content[state.activeTab];
+  if(state.activeTab === "code"){
+    tabBody.innerHTML = codeTabHtml(content.code);
+    wireCodeTab(content.code);
+  } else {
+    tabBody.innerHTML = blocksToHtml(t.blocks||[], t.heading||"");
+    if(state.activeTab==="build"){
+      tabBody.innerHTML += buildPlaygroundHtml(activeTopic);
+      wirePlayground(activeTopic);
+    }
+    // Auto-link glossary terms wherever they appear
+    autoLinkGlossary(tabBody);
+    setTimeout(()=>autoLinkGlossary(tabBody), 0);
+  }
+}
+
+function authoringTemplate(topicId){
+  return JSON.stringify({
+    [topicId]: {
+      explain: { heading: "Explain (ELI5)", blocks: [
+        { type:"p", text:"Definition in plain English..." },
+        { type:"callout", tone:"good", title:"Analogy", text:"..." },
+        { type:"list", title:"Key terms", items:["..."] }
+      ]},
+      build: { heading: "Hands-on", blocks: [
+        { type:"p", text:"Goal + steps..." },
+        { type:"list", title:"Steps", items:["..."] },
+        { type:"callout", tone:"warn", title:"Cost", text:"..." }
+      ]},
+      code: { heading: "Code", snippets: { csharp:"// ...", python:"# ...", rest:"# ..." } },
+      operate: { heading: "Best practices", blocks: [
+        { type:"list", title:"Checklist", items:["..."] }
+      ]}
+    }
+  }, null, 2);
+}
+
+function blocksToHtml(blocks, heading){
+  let html = "";
+  if(heading) html += `<div class="sectionTitle">${escapeHtml(heading)}</div>`;
+  blocks.forEach(b=>{
+    if(b.type==="p"){
+      html += `<div class="text">${formatTextWithGlossary(escapeHtml(b.text))}</div>`;
+    } else if(b.type==="list"){
+      html += `<div class="sectionTitle">${escapeHtml(b.title || "List")}</div><ul class="text">`;
+      (b.items||[]).forEach(i=> html += `<li>${formatTextWithGlossary(escapeHtml(i))}</li>`);
+      html += `</ul>`;
+    } else if(b.type==="callout"){
+      html += `<div class="callout ${escapeHtml(b.tone||"")}">
+                <div class="title">${escapeHtml(b.title||"Note")}</div>
+                <div class="text">${formatTextWithGlossary(escapeHtml(b.text||""))}</div>
+               </div>`;
+    }
+  });
+  return html;
+}
+
+function codeTabHtml(codeObj){
+  const lang = state.lang || "csharp";
+  const code = (codeObj.snippets && codeObj.snippets[lang]) ? codeObj.snippets[lang] : "// No code yet";
+  return `
+    <div class="sectionTitle">${escapeHtml(codeObj.heading || "Code")}</div>
+    <div class="muted">Toggle language. Keep snippets small, then link to full labs in GitHub repos.</div>
+    <div class="codeWrap">
+      <div class="codeTop">
+        <div class="muted">Topic ${escapeHtml(ACTIVE_TOPIC_ID || "")}</div>
+        <div class="toggleRow">
+          <button class="smallBtn ${lang==="csharp"?"active":""}" data-lang="csharp">C#</button>
+          <button class="smallBtn ${lang==="python"?"active":""}" data-lang="python">Python</button>
+          <button class="smallBtn ${lang==="rest"?"active":""}" data-lang="rest">REST</button>
+          <button class="smallBtn" id="copyCodeBtn">Copy</button>
+        </div>
+      </div>
+      <pre id="codeBlock">${escapeHtml(code)}</pre>
+    </div>
+  `;
+}
+function wireCodeTab(codeObj){
+  const btns = [...document.querySelectorAll("[data-lang]")];
+  const codeBlock = $("codeBlock");
+  const copyBtn = $("copyCodeBtn");
+  btns.forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const lang = b.getAttribute("data-lang");
+      state.lang = lang;
+      saveState();
+      btns.forEach(x=>x.classList.toggle("active", x.getAttribute("data-lang")===lang));
+      codeBlock.textContent = (codeObj.snippets && codeObj.snippets[lang]) ? codeObj.snippets[lang] : "// No code yet";
+    });
+  });
+  copyBtn?.addEventListener("click", async ()=>{
+    await navigator.clipboard.writeText(codeBlock.textContent || "");
+    toast("Copied ✅");
+  });
+}
+
+/******** Playground (offline simulator) ********/
+function buildPlaygroundHtml(activeTopic){
+  return `
+    <div class="sectionTitle">Interactive playground (offline)</div>
+    <div class="muted">This is safe/offline. Replace later with your own API endpoints if you want live demos.</div>
+    <div class="playground">
+      <div class="pgCard">
+        <div class="sectionTitle">Input</div>
+        <textarea id="pgInput" placeholder="Paste sample input for this topic (text, requirements, etc.)..."></textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn" id="pgRunBtn">▶ Run simulation</button>
+          <button class="btn secondary" id="pgClearBtn">🧹 Clear</button>
+        </div>
+      </div>
+      <div class="pgCard">
+        <div class="sectionTitle">Output</div>
+        <div class="pgOut" id="pgOut">(Output will appear here.)</div>
+      </div>
+    </div>
+  `;
+}
+function wirePlayground(activeTopic){
+  const inp = $("pgInput");
+  const out = $("pgOut");
+  const run = $("pgRunBtn");
+  const clr = $("pgClearBtn");
+  run?.addEventListener("click", ()=>{
+    const text = (inp.value || "").trim();
+    if(!text){ out.textContent="Paste something first."; return; }
+    // For now: planning-style simulator
+    const result = {
+      topic: ACTIVE_TOPIC_ID,
+      hint: "Simulation: extract constraints and propose services (heuristic).",
+      extracted: {
+        pii: /pii|ssn|email|phone/i.test(text),
+        realtime: /real[- ]?time|low latency|fast/i.test(text),
+        costSensitive: /cheap|budget|cost/i.test(text),
+        inputTypeGuess: guessInputType(text)
+      },
+      recommendation: recommendServices(text),
+      nextStep: "Replace with a real lab flow + Azure SDK calls."
+    };
+    out.textContent = JSON.stringify(result, null, 2);
+  });
+  clr?.addEventListener("click", ()=>{ inp.value=""; out.textContent="(Output will appear here.)"; });
+}
+function guessInputType(t){
+  if(/image|photo|jpg|png|ocr/i.test(t)) return "image";
+  if(/pdf|invoice|receipt|form/i.test(t)) return "document";
+  if(/audio|call|wav|mp3|speech/i.test(t)) return "audio";
+  if(/video|mp4|stream/i.test(t)) return "video";
+  return "text";
+}
+function recommendServices(t){
+  const type = guessInputType(t);
+  const rec = [];
+  if(type==="text") rec.push("Azure AI Language");
+  if(type==="image") rec.push("Azure AI Vision");
+  if(type==="audio") rec.push("Azure AI Speech");
+  if(type==="video") rec.push("Azure Video Indexer");
+  if(type==="document") rec.push("Azure AI Document Intelligence");
+  if(/search|knowledge|docs|rag/i.test(t)) rec.push("Azure AI Search");
+  if(/summarize|generate|chat|assistant|copilot/i.test(t)) rec.push("Azure OpenAI");
+  if(/moderate|safety|harmful/i.test(t)) rec.push("Azure AI Content Safety");
+  // Always add ops essentials
+  rec.push("Key Vault + Managed Identity", "Application Insights");
+  return [...new Set(rec)];
+}
+
+/******** Checklist ********/
+function baseChecklist(){
+  return [
+    { key:"eli5", label:"I can explain it in plain English" },
+    { key:"when", label:"I know when to use it vs alternatives" },
+    { key:"lab", label:"I can run the hands-on steps" },
+    { key:"code", label:"I can write the code skeleton" },
+    { key:"ops", label:"I can secure + monitor + control cost" },
+  ];
+}
+function checklistKey(){
+  return `${state.activeLessonId}|${ACTIVE_TOPIC_ID || "topic"}`;
+}
+function renderChecklist(){
+  if(!checklistEl) return;
+  if(!ACTIVE_LESSON || !ACTIVE_TOPIC_ID){
+    checklistEl.innerHTML = `<div class="muted" style="padding:10px 0;">Open a lesson/topic to see its checklist.</div>`;
+    return;
+  }
+  const key = checklistKey();
+  state.checklist[key] = state.checklist[key] || {};
+  const ck = state.checklist[key];
+  checklistEl.innerHTML="";
+  baseChecklist().forEach(it=>{
+    const row = document.createElement("div");
+    row.className="chk";
+    row.innerHTML = `
+      <input type="checkbox" ${ck[it.key] ? "checked" : ""} />
+      <div>
+        <div style="font-weight:700">${escapeHtml(it.label)}</div>
+        <div class="muted">${helperForChecklist(it.key)}</div>
+      </div>
+    `;
+    row.addEventListener("click", (e)=>{
+      const input = row.querySelector("input");
+      if(e.target.tagName !== "INPUT") input.checked = !input.checked;
+      ck[it.key] = !!input.checked;
+      saveState();
+      renderLessons();
+    });
+    row.querySelector("input").addEventListener("change", (e)=>{
+      ck[it.key] = !!e.target.checked;
+      saveState();
+      renderLessons();
+    });
+    checklistEl.appendChild(row);
+  });
+}
+function helperForChecklist(key){
+  switch(key){
+    case "eli5": return "Explain in 30 seconds + 1 analogy.";
+    case "when": return "State tradeoffs: cost/latency/accuracy/privacy.";
+    case "lab": return "You can reproduce the demo without notes.";
+    case "code": return "You can implement request flow + errors.";
+    case "ops": return "You added identity, logging, limits, alerts.";
+    default: return "";
+  }
+}
+
+/******** Home/Exam/Demos ********/
+function setHome(){
+  state.activeLessonId = "home";
+  pageTitle.textContent="Welcome";
+  crumbLesson.textContent="Home";
+  lessonHeadline.textContent = `${MANIFEST.course.code}: ${MANIFEST.course.title}`;
+  lessonBadge.textContent="Overview";
+  lessonIntro.innerHTML = `
+    <div class="text"><strong>Best approach:</strong> UI reusable + content in separate JSON files. That lets you publish, edit, version, and later add an admin panel.</div>
+    <div class="callout good">
+      <div class="title">How this portal helps you pass</div>
+      <div class="text">Your curated topics already match exam thinking. The portal forces repetition: pick service → design → implement → operate. That’s exactly AI-102.</div>
+    </div>
+    <div class="callout warn">
+      <div class="title">Where content lives</div>
+      <div class="text">Edit <code>data/lesson-XX.json</code>. UI auto-loads it. Lesson 1 topic 1.1 is filled as an example.</div>
+    </div>
+  `;
+  topicBar.style.display="none";
+  topicMeta.style.display="none";
+  tabsEl.innerHTML="";
+  tabBody.innerHTML = `
+    <div class="sectionTitle">Next steps</div>
+    <ul class="text">
+      <li>Open Lesson 1 and switch topics (1.1, 1.2, ...).</li>
+      <li>Fill topic content in <code>data/lesson-01.json</code> using the template generator shown when a topic is scaffolded.</li>
+      <li>Once Lesson 1 is complete, repeat the pattern for the other lessons.</li>
+    </ul>
+  `;
+  renderChecklist();
+  syncUrl();
+}
+function setExamMode(){
+  state.activeLessonId="exam";
+  pageTitle.textContent="Exam Mode";
+  crumbLesson.textContent="Exam Mode";
+  lessonHeadline.textContent="AI-102 Exam Mode";
+  lessonBadge.textContent="Practice";
+  lessonIntro.innerHTML = `<div class="text">Lightweight drill mode (expand later with your own question bank JSON).</div>`;
+  topicBar.style.display="none"; topicMeta.style.display="none";
+  tabsEl.innerHTML="";
+  tabBody.innerHTML = `
+    <div class="sectionTitle">How to use</div>
+    <div class="text">Pick a lesson domain → answer aloud → open the related topics to confirm.</div>
+    <div class="callout good"><div class="title">Pro tip</div><div class="text">Time-box: 90 seconds per question. If you exceed, you need a tighter mental model.</div></div>
+  `;
+  renderChecklist();
+  syncUrl();
+}
+function setDemos(){
+  state.activeLessonId="demos";
+  pageTitle.textContent="Demo Gallery";
+  crumbLesson.textContent="Demo Gallery";
+  lessonHeadline.textContent="Demo Gallery";
+  lessonBadge.textContent="Projects";
+  lessonIntro.innerHTML = `<div class="text">Add your labs here as separate repos. Link them from topic Build tabs.</div>`;
+  topicBar.style.display="none"; topicMeta.style.display="none";
+  tabsEl.innerHTML="";
+  tabBody.innerHTML = `
+    <div class="sectionTitle">Suggested demo set</div>
+    <ul class="text">
+      <li>Safe Summarizer API (Content Safety + Azure OpenAI)</li>
+      <li>RAG with citations (Azure AI Search + embeddings)</li>
+      <li>Invoice extractor (Document Intelligence + validation)</li>
+      <li>Vision pipeline (tags + OCR + confidence thresholds)</li>
+    </ul>
+  `;
+  renderChecklist();
+  syncUrl();
+}
+
+/******** Actions ********/
+$("themeBtn").addEventListener("click", toggleTheme);
+
+// Share dropdown toggle
+$("shareBtn").addEventListener("click", ()=>{
+  const shareMenu = $("shareMenu");
+  shareMenu.style.display = shareMenu.style.display === "none" ? "block" : "none";
+});
+
+// Close share menu when clicking outside
+document.addEventListener("click", (e)=>{
+  const shareDropdown = document.querySelector(".shareDropdown");
+  if(!shareDropdown.contains(e.target)){
+    $("shareMenu").style.display = "none";
+  }
+});
+
+// Copy link
+$("shareCopy").addEventListener("click", async ()=>{
+  await navigator.clipboard.writeText(location.href);
+  toast("Link copied ✅");
+  $("shareMenu").style.display = "none";
+});
+
+// WhatsApp share
+$("shareWhatsapp").addEventListener("click", ()=>{
+  const text = encodeURIComponent(`Check out this AI-102 learning lesson: ${location.href}`);
+  window.open(`https://wa.me/?text=${text}`, "_blank");
+  $("shareMenu").style.display = "none";
+});
+
+// LinkedIn share
+$("shareLinkedin").addEventListener("click", ()=>{
+  const url = encodeURIComponent(location.href);
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, "_blank");
+  $("shareMenu").style.display = "none";
+});
+
+// Facebook share
+$("shareFacebook").addEventListener("click", ()=>{
+  const url = encodeURIComponent(location.href);
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank");
+  $("shareMenu").style.display = "none";
+});
+
+// Twitter/X share
+$("shareTwitter").addEventListener("click", ()=>{
+  const text = encodeURIComponent("Check out this AI-102 learning lesson");
+  const url = encodeURIComponent(location.href);
+  window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
+  $("shareMenu").style.display = "none";
+});
+$("startFocusBtn").addEventListener("click", ()=>{
+  state.focusMode = !state.focusMode;
+  document.querySelector(".sidebar").style.display = state.focusMode ? "none" : "block";
+  document.querySelector(".app").style.gridTemplateColumns = state.focusMode ? "1fr" : "320px 1fr";
+  saveState();
+  toast(state.focusMode ? "Focus mode ON" : "Focus mode OFF");
+});
+$("jumpHome").addEventListener("click", ()=>{ state.activeLessonId="home"; saveState(); setHome(); });
+$("jumpExam").addEventListener("click", ()=>{ state.activeLessonId="exam"; saveState(); setExamMode(); });
+$("jumpDemos").addEventListener("click", ()=>{ state.activeLessonId="demos"; saveState(); setDemos(); });
+$("resetProgress").addEventListener("click", ()=>{
+  if(!confirm("Reset progress (done + checklist + streak)?")) return;
+  const theme = state.theme;
+  Object.assign(state, defaultState(), { theme });
+  saveState();
+  renderAll();
+  toast("Progress reset ✅");
+});
+searchInput.addEventListener("input", ()=> renderLessons());
+searchInput.addEventListener("keydown", (e)=>{
+  if(e.key==="Enter"){
+    const first = lessonList.querySelector(".lessonItem");
+    first?.click();
+  }
+});
+document.addEventListener("keydown", (e)=>{
+  if(e.key==="/" && !isTyping()){ e.preventDefault(); searchInput.focus(); }
+  if(e.key==="t" && !isTyping()){ toggleTheme(); }
+  if(e.key==="Escape"){ if(state.focusMode) $("startFocusBtn").click(); }
+  handleGotoKeys(e);
+});
+let gotoStage=0; let gotoTimer=null;
+function handleGotoKeys(e){
+  if(isTyping()) return;
+  if(gotoStage===0 && e.key==="g"){
+    gotoStage=1; clearTimeout(gotoTimer);
+    gotoTimer=setTimeout(()=>gotoStage=0, 1200);
+    return;
+  }
+  if(gotoStage===1 && e.key==="l"){
+    gotoStage=0;
+    const first = lessonList.querySelector(".lessonItem");
+    first?.focus();
+  }
+}
+function isTyping(){
+  const el = document.activeElement;
+  return el && (el.tagName==="INPUT" || el.tagName==="TEXTAREA");
+}
+
+/******** URL routing ********/
+function syncUrl(){
+  const id = state.activeLessonId;
+  const tab = state.activeTab;
+  const lang = state.lang;
+  const theme = state.theme;
+  const topic = ACTIVE_TOPIC_ID || "";
+  history.replaceState(null, "", `#${encodeURIComponent(id)}|${encodeURIComponent(topic)}|${encodeURIComponent(tab)}|${encodeURIComponent(lang)}|${encodeURIComponent(theme)}`);
+}
+function loadFromUrl(){
+  const h = (location.hash||"").replace("#","");
+  if(!h) return;
+  const [id, topic, tab, lang, theme] = h.split("|").map(decodeURIComponent);
+  if(id) state.activeLessonId=id;
+  if(topic) ACTIVE_TOPIC_ID=topic;
+  if(tab) state.activeTab=tab;
+  if(lang) state.lang=lang;
+  if(theme) state.theme=theme;
+}
+
+/******** Theme ********/
+function toggleTheme(){
+  state.theme = (state.theme==="light") ? "dark" : "light";
+  applyTheme();
+  saveState();
+  toast(state.theme==="dark" ? "Dark mode 🌙" : "Light mode 🌞");
+}
+function applyTheme(){
+  app.setAttribute("data-theme", state.theme);
+  $("themeIcon").textContent = state.theme==="dark" ? "🌙" : "🌞";
+  $("themeLabel").textContent = state.theme==="dark" ? "Dark" : "Light";
+}
+
+/******** Utils ********/
+
+function escapeRegExp(str){
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function autoLinkGlossary(root){
+  if(!root || !GLOSSARY) return;
+
+  // Build normalized key list once per call
+  const rawKeys = Object.keys(GLOSSARY||{}).map(k=>String(k).trim()).filter(Boolean);
+  if(!rawKeys.length) return;
+
+  const keys = rawKeys
+    .map(k=>({k, kl: k.toLowerCase()}))
+    .sort((a,b)=>b.k.length-a.k.length); // longer first
+
+  const SHOW_TEXT = 4; // NodeFilter.SHOW_TEXT
+  const FILTER_ACCEPT = 1;
+  const FILTER_REJECT = 2;
+
+  let walker;
+  try{
+    walker = document.createTreeWalker(root, SHOW_TEXT, {
+      acceptNode(node){
+        const p = node.parentElement;
+        if(!p) return FILTER_REJECT;
+        const tag = (p.tagName||"").toLowerCase();
+        if(tag === "script" || tag === "style") return FILTER_REJECT;
+        if(p.closest && p.closest("pre, code, textarea, input")) return FILTER_REJECT;
+        if(p.classList && p.classList.contains("glossTerm")) return FILTER_REJECT;
+
+        const txt = node.nodeValue || "";
+        const t = txt.trim();
+        if(!t) return FILTER_REJECT;
+
+        const lower = txt.toLowerCase();
+        for(const obj of keys){
+          if(lower.includes(obj.kl)) return FILTER_ACCEPT;
+        }
+        return FILTER_REJECT;
+      }
+    });
+  }catch(err){
+    return; // fail closed, never break rendering
+  }
+
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+
+  for(const node of nodes){
+    const text = node.nodeValue || "";
+    const lower = text.toLowerCase();
+    if(!text.trim()) continue;
+
+    let replaced = false;
+    const frag = document.createDocumentFragment();
+    let i = 0;
+
+    while(i < text.length){
+      let best = null; // {k,kl, idx}
+      for(const obj of keys){
+        const idx = lower.indexOf(obj.kl, i);
+        if(idx !== -1 && (best === null || idx < best.idx)){
+          best = { ...obj, idx };
+          if(idx === i) break;
+        }
+      }
+
+      if(!best){
+        frag.appendChild(document.createTextNode(text.slice(i)));
+        break;
+      }
+
+      // text before match
+      if(best.idx > i){
+        frag.appendChild(document.createTextNode(text.slice(i, best.idx)));
+      }
+
+      // matched term
+      const span = document.createElement("span");
+      span.className = "glossTerm";
+      span.setAttribute("data-term", best.k);
+      span.textContent = text.slice(best.idx, best.idx + best.k.length);
+      frag.appendChild(span);
+
+      i = best.idx + best.k.length;
+      replaced = true;
+    }
+
+    if(replaced && node.parentNode){
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+}
+
+
+function formatTextWithGlossary(escapedText){
+  // Input MUST be already HTML-escaped.
+  return String(escapedText || "").replace(/\[\[([^\]]+)\]\]/g, function(_m, term){
+    var safe = escapeHtml(term);
+    return '<span class="glossTerm" data-term="' + safe + '">' + safe + '</span>';
+  });
+}
+
+function escapeHtml(s){
+  return String(s  || "")
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+}
+function toast(msg){
+  const t = document.createElement("div");
+  t.textContent = msg;
+  t.style.position="fixed";
+  t.style.bottom="16px";
+  t.style.right="16px";
+  t.style.background="rgba(15,23,42,0.92)";
+  t.style.color="#fff";
+  t.style.padding="10px 12px";
+  t.style.borderRadius="14px";
+  t.style.fontSize="0.85rem";
+  t.style.boxShadow="0 10px 24px rgba(0,0,0,0.30)";
+  t.style.zIndex=9999;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 1600);
+}
+
+
+
+  
+
+/******** Glossary tooltip ********/
+var glossPop = null;
+var glossClose = null;
+
+function ensureGlossElements(){
+  glossPop = glossPop || $("glossPop");
+  glossClose = glossClose || $("glossClose");
+}
+
+function getGlossInfo(term){
+  if(!term || !GLOSSARY) return null;
+  // Case-insensitive lookup
+  var t = String(term).toLowerCase();
+  for(var k in GLOSSARY){
+    if(Object.prototype.hasOwnProperty.call(GLOSSARY, k)){
+      if(String(k).toLowerCase() === t) return GLOSSARY[k];
+    }
+  }
+  return null;
+}
+
+function hideGloss(){
+  ensureGlossElements();
+  if(glossPop) glossPop.style.display = "none";
+}
+
+function showGloss(term, x, y){
+  ensureGlossElements();
+  if(!glossPop) return;
+  var info = getGlossInfo(term);
+  if(!info) return;
+
+  $("gTitle").textContent = info.topicName || term;
+  $("gDef").textContent = info.definition || "";
+  $("gUsage").textContent = info.usage || "";
+  $("gUseCase").textContent = info.useCase || "";
+  $("gExample").textContent = info.example || "";
+
+  glossPop.style.display = "block";
+
+  // Wait for layout, then position
+  setTimeout(function(){
+    var pad = 12;
+    var rect = glossPop.getBoundingClientRect();
+    var viewWidth = window.innerWidth;
+    var viewHeight = window.innerHeight;
+    
+    // For mobile (viewport width < 768px), center it
+    var isMobile = viewWidth < 768;
+    
+    var left, top;
+    if(isMobile){
+      // Center on mobile
+      left = Math.max(pad, (viewWidth - rect.width) / 2);
+      top = Math.max(pad, (viewHeight - rect.height) / 2);
+    } else {
+      // Position near click on desktop
+      left = Math.min(x + 14, viewWidth - rect.width - pad);
+      top = Math.min(y + 14, viewHeight - rect.height - pad);
+      left = Math.max(pad, left);
+      top = Math.max(pad, top);
+    }
+    
+    glossPop.style.left = left + "px";
+    glossPop.style.top = top + "px";
+  }, 0);
+}
+
+// Attach click handler when element is available
+ensureGlossElements();
+if(glossClose) glossClose.addEventListener("click", hideGloss);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") hideGloss();
+});
+
+// Click: navigate to glossary search with filtered results (user clicks result to see explanation)
+document.addEventListener("click", function(e){
+  var el = e.target;
+  if(el && el.closest) el = el.closest(".glossTerm") || e.target;
+
+  if(el && el.classList && el.classList.contains("glossTerm")){
+    var term = el.getAttribute("data-term") || el.textContent;
+    
+    // Store current lesson/topic/tab to return from glossary
+    PREVIOUS_LESSON_ID = state.activeLessonId;
+    PREVIOUS_TOPIC_ID = ACTIVE_TOPIC_ID;
+    PREVIOUS_TAB = state.activeTab;  // Save which tab was active
+    GLOSSARY_MODE = true;
+    
+    // Save current scroll position before navigating to glossary
+    PREVIOUS_SCROLL_POSITION = window.scrollY || document.documentElement.scrollTop;
+    
+    // Scroll glossary search into view and populate with term
+    const glossarySearchInput = $("glossarySearchInput");
+    if(glossarySearchInput){
+      glossarySearchInput.value = term;
+      glossarySearchInput.focus();
+      renderGlossaryResults(term);
+      
+      // Scroll right panel into view
+      const glossaryPanel = glossarySearchInput.closest(".card");
+      if(glossaryPanel){
+        glossaryPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    
+    e.preventDefault();
+    e.stopPropagation();
+    return;
+  }
+});
+
+// Attach mouseleave handler when popup element exists
+ensureGlossElements();
+if(glossPop) glossPop.addEventListener("mouseleave", hideGloss);
+
+
+/******** Accordion icon toggle ********/
+document.addEventListener("toggle", (e)=>{
+  const d = e.target;
+  if(d && d.tagName === "DETAILS" && d.classList.contains("metaAccordion")){
+    const icon = d.querySelector(".accordionIcon");
+    if(icon){
+      icon.textContent = d.open ? "-" : "+";
+    }
+  }
+});
+
+
+/******** Boot ********/
+async function renderAll(){
+  loadFromUrl();
+  applyTheme();
+  await loadManifest();
+  normalizeStateWithManifest();
+  await loadGlossary();
+  renderDomainChips();
+  renderLessons();
+
+  // route
+  if(state.activeLessonId==="home"){ setHome(); }
+  else if(state.activeLessonId==="exam"){ setExamMode(); }
+  else if(state.activeLessonId==="demos"){ setDemos(); }
+  else {
+    try{
+      await loadLesson(state.activeLessonId);
+      renderMain();
+    }catch{
+      setHome();
+    }
+  }
+  // Initialize glossary search
+  const glossarySearchInput = $("glossarySearchInput");
+  if(glossarySearchInput){
+    glossarySearchInput.addEventListener("input", (e)=>{
+      renderGlossaryResults(e.target.value);
+    });
+    glossarySearchInput.addEventListener("focus", (e)=>{
+      // When user clicks search box directly (not via term), reset glossary mode
+      if(e.target.value === ""){
+        GLOSSARY_MODE = false;
+      }
+    });
+  }
+  syncUrl();
+  saveState();
+}
+
+renderAll();
+</script>
+
+  <div class="glossPop" id="glossPop" role="dialog" aria-live="polite" style="display:none;">
+    <button class="gClose" id="glossClose">Close</button>
+    <div class="gTitle" id="gTitle"></div>
+    <div class="gLine"><div class="gLabel">Definition</div><div class="gVal" id="gDef"></div></div>
+    <div class="gLine"><div class="gLabel">Usage</div><div class="gVal" id="gUsage"></div></div>
+    <div class="gLine"><div class="gLabel">Use case</div><div class="gVal" id="gUseCase"></div></div>
+    <div class="gLine"><div class="gLabel">Example</div><div class="gVal" id="gExample"></div></div>
+  </div>
+
+</body>
+</html>
